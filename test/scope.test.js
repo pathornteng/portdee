@@ -6,7 +6,7 @@ const d = { items: [
   { id: '3', acc: 'Dime', type: 'fx', name: 'AMD', price: 450 }, { id: '4', acc: 'KS', type: 'th', name: 'SCB', price: 110 },
   { id: '5', acc: 'Dime', type: 'th', name: 'PTT', price: 30 }],
   fx: { USD: 33 }, cash: [{ id: 'c1', acc: 'KTX' }, { id: 'c2', acc: 'Dime' }, { id: 'c3', acc: 'KS' }],
-  cfg: { bcost: { Dime: 'fifo', KTX: 'fifo', KS: 'fifo' } } };
+  cfg: { bcost: { Dime: 'fifo', KTX: 'fifo', KS: 'fifo' }, bfee: { Dime: 'ex', KS: 'ex' } } };
 // the user's example: view Dime (all) · view KTX gold · edit KTX Thai stocks
 const u = { role: 'creator', scope_rules: [{ b: ['Dime'], t: '*', l: 'view' }, { b: ['KTX'], t: ['au'], l: 'view' }, { b: ['KTX'], t: ['th'], l: 'edit' }] };
 const sc = SC.scopeOf(u);
@@ -14,6 +14,7 @@ const f = SC.filterData(sc, d);
 assert.deepStrictEqual(f.items.map(i => i.id), ['1', '2', '3', '5']);
 assert.deepStrictEqual(f.cash.map(c => c.id), ['c1', 'c2']);
 assert.deepStrictEqual(Object.keys(f.cfg.bcost).sort(), ['Dime', 'KTX'], 'broker settings only for visible brokers');
+assert.deepStrictEqual(Object.keys(f.cfg.bfee), ['Dime'], 'fee-in-cost settings only for visible brokers');
 assert.ok(SC.canEditItem(sc, d.items[0]) && !SC.canEditItem(sc, d.items[1]) && !SC.canEditItem(sc, d.items[2]));
 // edit PTT@KTX, try to change AMD (view-only) and price of PTT@Dime (shared price) → kept as stored
 const sub = JSON.parse(JSON.stringify(f));
