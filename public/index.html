@@ -42,6 +42,8 @@ tr.rlsub td{font-size:13px;padding-top:4px;padding-bottom:4px}
 #tbl .pxm{justify-content:flex-end;margin-top:4px;font-size:13px;gap:10px;white-space:nowrap}#tbl td:nth-child(2){min-width:72px}
 tr.zgrp td{padding:12px 8px;background:var(--plane)}.zt{border:0;background:none;font:inherit;font-weight:600;padding:4px 6px;cursor:pointer;color:inherit;min-height:0}
 @media (max-width:760px){#tbl .sub.one{white-space:normal;max-width:none}}
+#cashBal .cl b.big{font-size:22px;font-weight:700}#cashBal .cl:first-child{align-items:baseline}#cashBal .cls2{display:grid;gap:3px;margin-top:6px;font-size:14px}#cashBal .cl{display:flex;justify-content:space-between;gap:10px}#cashBal .cl>span{color:var(--mute)}#cashBal .cl b{font-weight:600;text-align:right}#cashBal .bk.tot{border-width:2px;border-color:currentColor}#cashBal .bk.cc{align-content:start}
+#costL tr.trow td{padding-top:4px;padding-bottom:4px;border-top:0}#costL tr.trow select{font-size:14px;padding:4px 8px}
 #tbl td.tcell .tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:92px;line-height:1.3}@media (min-width:761px){#tbl .nmb{max-width:140px}#tbl .sub.one{max-width:140px}#tbl :is(th,td){padding-left:6px;padding-right:6px}html[lang=en] #tbl :is(th,td){padding-left:5px;padding-right:5px}}.bk .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk .ss .cs{font-weight:600}.bk .ss .cs.dn{color:var(--dn)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Hanken Grotesk','IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
@@ -269,7 +271,7 @@ pre,.scroll{overflow-x:auto}
   <h2>วิธีคิดต้นทุนของแต่ละโบรก</h2>
   <p class="note" style="margin-top:0">ตั้งให้ตรงกับแอปโบรก ตัวเลขจะคำนวณใหม่ทันทีจากประวัติซื้อขายเดิม · กำไรรวมทั้งหมดเท่าเดิม ต่างกันแค่ว่าส่วนไหนนับเป็น "ขายไปแล้ว" หรือ "ยังถือ"</p>
   <div id="costL"></div>
-  <p class="note"><b>ต้นทุนเฉลี่ย</b> ทุกหน่วยมีต้นทุนเท่ากัน (โบรกหุ้นไทยส่วนใหญ่) · <b>FIFO</b> ขายของที่ซื้อก่อนออกไปก่อน ต้นทุนที่เหลือคือล็อตหลังๆ (เช่น Dime, KTX) · <b>ค่าธรรมเนียมในทุน</b> เลือก “ไม่รวม” ถ้าแอปโบรกแสดงต้นทุนเฉลี่ยแบบไม่รวมค่าธรรมเนียม (เช่น Dime) มีผลแค่ช่องต้นทุนเฉลี่ย กำไรและเปอร์เซ็นต์กำไรหักค่าธรรมเนียมแล้วเสมอ</p>
+  <p class="note"><b>ต้นทุนเฉลี่ย</b> ทุกหน่วยมีต้นทุนเท่ากัน (โบรกหุ้นไทยส่วนใหญ่) · <b>FIFO</b> ขายของที่ซื้อก่อนออกไปก่อน ต้นทุนที่เหลือคือล็อตหลังๆ (เช่น Dime, KTX) · <b>ค่าธรรมเนียมในทุน</b> เลือก “ไม่รวม” ถ้าแอปโบรกแสดงต้นทุนเฉลี่ยแบบไม่รวมค่าธรรมเนียม (เช่น Dime) มีผลแค่ช่องต้นทุนเฉลี่ย กำไรและเปอร์เซ็นต์กำไรหักค่าธรรมเนียมแล้วเสมอ · <b>แถว └</b> ตั้งข้อยกเว้นรายประเภทในโบรกนั้น เช่น Dime ใช้ FIFO แต่ทองใช้ต้นทุนเฉลี่ย</p>
   <div class="act"><button type="button" data-close>ยกเลิก</button><button type="submit" class="pri">บันทึก</button></div>
 </form></div>
 
@@ -323,7 +325,7 @@ pre,.scroll{overflow-x:auto}
 </div></div>
 
 <div class="ov" id="ovDet"><div class="dlg wide">
-  <h2 id="detT"></h2><div class="sub" id="detS"></div><div class="note" id="detN" hidden style="margin:6px 0 0"></div>
+  <h2 id="detT"></h2><div class="sub" id="detS"></div><div class="tools" id="detB2" style="margin-top:10px;flex-wrap:wrap;gap:6px" hidden></div><div class="note" id="detN" hidden style="margin:6px 0 0"></div>
   <div class="kp" id="detK" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px"></div>
   <div class="detviz"><div><div class="lab" style="margin:16px 0 6px">ต้นทุน เทียบ มูลค่าปัจจุบัน (บาท)</div><div id="detBars"></div></div>
   <div><div class="lab" style="margin:16px 0 6px">ราคาที่ซื้อ/ขาย เทียบ ต้นทุนเฉลี่ยและราคาล่าสุด</div><div class="fig" id="detFig"><svg aria-label="กราฟราคาซื้อขาย"></svg></div><div class="sub" id="detLeg"></div></div></div>
@@ -359,9 +361,9 @@ pre,.scroll{overflow-x:auto}
 <div class="ov" id="ovYr"><div class="dlg wide">
   <h2>ผลตอบแทนรายปี และรายโบรก</h2>
   <div class="sub" id="yrScope"></div>
-  <h3 style="margin:14px 0 8px;font-size:17px" data-en="Annual return (XIRR) since you started">ผลตอบแทนต่อปี (XIRR) ตั้งแต่เริ่มลงทุน</h3>
+  <h3 style="margin:14px 0 8px;font-size:17px" data-en="Total annual return (XIRR) since you started">ผลตอบแทนรวมต่อปี (Total, XIRR) ตั้งแต่เริ่มลงทุน</h3>
   <div class="scroll" id="yrBk"></div>
-  <h3 style="margin:20px 0 8px;font-size:17px">แยกรายปี</h3>
+  <h3 style="margin:20px 0 8px;font-size:17px" data-en="By year: realized and total return">แยกรายปี: ผลตอบแทนที่รับรู้แล้ว (Realized) และผลตอบแทนรวม (Total)</h3>
   <div class="scroll" id="yrTbl"></div>
   <p class="note" data-en="XIRR uses the actual dates and amounts deposited and withdrawn (including automatic top-ups) against today's value (holdings + broker cash), so money invested longer weighs more than money just added. USD amounts are converted at today's exchange rate. The yearly table counts only realized profit and dividends/interest/prizes received in that year against the year's average invested money; the program keeps no past year-end prices, so unrealized profit is not included.">XIRR คิดจากวันที่และจำนวนเงินที่ฝาก/ถอนจริง (รวมเงินลงทุนเพิ่มอัตโนมัติ) เทียบกับมูลค่าวันนี้ (ของที่ถือ + เงินสดในโบรก) เงินที่ใส่นานมีน้ำหนักมากกว่าเงินที่เพิ่งใส่ · ยอด USD แปลงเป็นบาทด้วยอัตราแลกเปลี่ยนปัจจุบัน · ตารางรายปีนับเฉพาะกำไรที่ขายแล้วและปันผล/ดอกเบี้ย/รางวัลที่รับในปีนั้น เทียบกับเงินลงทุนเฉลี่ยของปี เพราะโปรแกรมไม่ได้เก็บราคาปลายปีย้อนหลัง จึงยังไม่รวมกำไรของที่ยังถือ</p>
   <div class="act"><button type="button" data-close>ปิด</button></div>
@@ -405,6 +407,7 @@ pre,.scroll{overflow-x:auto}
   <p class="note" id="acW" style="margin-top:0"></p>
   <div class="menu">
     <button type="button" id="acPw">เปลี่ยนรหัสผ่าน</button>
+    <button type="button" id="acPk">สแกนนิ้ว / Face ID</button>
     <button type="button" id="acUsers" class="admin-only">จัดการผู้ใช้</button>
     <button type="button" id="acLog" class="admin-only full-only">ประวัติการแก้ไข / กู้คืนข้อมูล</button>
     <button type="button" id="acAct">ประวัติการใช้งาน</button>
@@ -423,6 +426,19 @@ pre,.scroll{overflow-x:auto}
   <p class="note" id="pwMsg" style="color:var(--dn)"></p>
   <div class="act"><button type="button" data-close>ยกเลิก</button><button type="submit" class="pri">เปลี่ยนรหัสผ่าน</button></div>
 </form></div>
+
+<div class="ov" id="ovPk"><div class="dlg" style="width:min(520px,100%)">
+  <h2>เข้าสู่ระบบด้วยสแกนนิ้ว / Face ID</h2>
+  <p class="note" style="margin-top:0">เปิดใช้ครั้งเดียวต่อเครื่อง ครั้งต่อไปกด "เข้าด้วยสแกนนิ้ว / Face ID" ที่หน้าเข้าสู่ระบบ ไม่ต้องพิมพ์รหัสผ่าน · ลายนิ้วมือ/ใบหน้าอยู่ในเครื่องของคุณเท่านั้น ไม่ถูกส่งมาที่เซิร์ฟเวอร์ · รหัสผ่านเดิมยังใช้ได้เสมอ · ทุกครั้งที่เพิ่มหรือลบ ระบบแจ้งเตือนความปลอดภัย</p>
+  <div class="scroll" id="pkList"></div>
+  <form id="fPk" class="f" style="margin-top:14px">
+    <label class="w">ยืนยันรหัสผ่านเพื่อเปิดใช้บนเครื่องนี้<input id="pkPw" type="password" autocomplete="current-password" required></label>
+    <label class="w">ชื่อเครื่อง (ไม่บังคับ)<input id="pkName" maxlength="60" placeholder="เช่น iPhone ของฉัน"></label>
+    <div class="w"><button type="submit" class="pri" id="pkGo">เปิดใช้บนเครื่องนี้</button></div>
+  </form>
+  <p class="note" id="pkMsg"></p>
+  <div class="act"><button type="button" data-close>ปิด</button></div>
+</div></div>
 
 <div class="ov" id="ovUsers"><div class="dlg wide">
   <h2>จัดการผู้ใช้</h2>
@@ -502,6 +518,9 @@ const I18N_EN={"มีการแก้ข้อมูลจากหน้า�
 let LANG='th';try{LANG=localStorage.getItem('pd-lang')==='en'?'en':'th'}catch(e){}
 const LOC=()=>LANG==='en'?'en-GB':'th-TH';
 {const N={"ค่าธรรมเนียมในทุน": "Fees in cost", "ไม่รวม": "Excluded", "“ไม่รวม”": "“Excluded”", "แบบ": "like", "ทุนไม่รวมค่าธรรมเนียม": "Cost excl. fees", "เลือก": "Choose", "ถ้าแอปโบรกแสดงต้นทุนเฉลี่ยแบบไม่รวมค่าธรรมเนียม": "if the broker app shows average cost without fees", "เช่น": "e.g.", "มีผลแค่ช่องต้นทุนเฉลี่ย กำไรและเปอร์เซ็นต์กำไรหักค่าธรรมเนียมแล้วเสมอ": "It only changes the average cost column; profit and profit % always include fees", "รวมค่าธรรมเนียม": "incl. fees", "ไม่รวมค่าธรรมเนียม": "excl. fees", "ยังไม่เคยใส่หรือดึงราคาล่าสุด": "No latest price entered or fetched yet", "รวมกับสินทรัพย์ที่มีอยู่": "Merge with the existing asset", "รวมเป็นตัวเดียว": "Merge into one", "พันธบัตร": "Bond", "เงินสด": "Cash", "แลกเงิน": "Exchange", "แลกจากสกุล": "Exchange from", "จำนวนที่แลกออก": "Amount exchanged", "ได้รับ": "Received", "อัตรา": "Rate", "ใส่จำนวนเงินที่ได้รับ": "Enter the amount received", "บันทึกแลกเงิน": "Saved exchange", "แลกเงินอัตโนมัติไป": "Auto exchange to", "แลกเงินอัตโนมัติจาก": "Auto exchange from", "ในโบรกเดียวกันไม่นับเป็นเงินลงทุนใหม่": "within the same broker is not new money", "ถ้าซื้อแล้วเงินสกุลนั้นไม่พอ ระบบแลกจากเงินอีกสกุลในโบรกเดียวกันให้ก่อน": "If a buy lacks cash in its currency, the broker's other currency is exchanged first", "ใช้อัตราแลกเปลี่ยนในโปรแกรม": "at the program's FX rate", "ถ้ายังไม่พอจึงนับเป็นเงินลงทุนเพิ่ม": "any remaining shortfall counts as added capital", "ต้องมีทั้งจำนวนเงิน": "needs both amounts", "ใส่ยอดที่แลกออกเป็นค่าติดลบ และยอดที่ได้รับเป็นค่าบวก": "enter the amount paid out as negative and the amount received as positive", "จำนวนเงิน": "Amount", "ก่อนค่าธรรมเนียม": "before fees", "จ่ายสุทธิ": "Net paid", "ได้รับสุทธิ": "Net received", "ทุนต่อหน่วยรวมค่าธรรมเนียม": "cost per unit incl. fees", "ราคาขายหลังหักค่าธรรมเนียม": "price after fees", "ผลตอบแทนต่อปี": "Annual return", "เงินสดคงเหลือ": "Cash balance", "ดูรายปี": "By year", "รายโบรก": "by broker", "ต่อปี": "per year", "ผลตอบแทนรายปี และรายโบรก": "Returns by year and broker", "ตั้งแต่เริ่มลงทุน": "since you started", "แยกรายปี": "By year", "เงินลงทุนสุทธิ (บาท)": "Net invested (THB)", "มูลค่าที่ถือ": "Holdings value", "กำไรรวม": "Total profit", "ฝากเข้า": "Deposits", "ถอนออก": "Withdrawals", "เงินลงทุนเฉลี่ยของปี": "Average invested in year", "ปันผล/ดอกเบี้ย/รางวัล": "Dividends/interest/prizes", "รวมที่รับรู้แล้ว": "Total realized", "ของเงินลงทุนเฉลี่ย": "of average invested", "ถึงวันนี้": "to date", "ไม่ระบุ": "Undated", "ทั้งพอร์ต": "Whole portfolio", "เฉพาะ": "Only", "ยังไม่มีรายการที่ระบุวันที่": "No dated entries yet", "XIRR คิดจากวันที่และจำนวนเงินที่ฝาก/ถอนจริง (รวมเงินลงทุนเพิ่มอัตโนมัติ) เทียบกับมูลค่าวันนี้ (ของที่ถือ + เงินสดในโบรก) เงินที่ใส่นานมีน้ำหนักมากกว่าเงินที่เพิ่งใส่": "XIRR uses the actual dates and amounts deposited/withdrawn (including automatic top-ups) against today's value (holdings + broker cash); money invested longer weighs more than money just added", "ยอด USD แปลงเป็นบาทด้วยอัตราแลกเปลี่ยนปัจจุบัน": "USD amounts are converted at today's exchange rate", "ตารางรายปีนับเฉพาะกำไรที่ขายแล้วและปันผล/ดอกเบี้ย/รางวัลที่รับในปีนั้น เทียบกับเงินลงทุนเฉลี่ยของปี เพราะโปรแกรมไม่ได้เก็บราคาปลายปีย้อนหลัง จึงยังไม่รวมกำไรของที่ยังถือ": "The yearly table counts only realized profit and dividends/interest/prizes received in that year, against the year's average invested money; the program has no past year-end prices, so unrealized profit is not included"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k];I18N_EN['ดูราคา']='Quote';I18N_EN['แก้ราคา']='Set price'}
+{const N={"เงินสดในโบรก": "Broker cash", "บัญชี": "accounts", "ดูเงินสด": "View cash", "ไม่รวมเงินสด": "excl. cash", "เงินสดในโบรกติดลบ": "Broker cash is negative", "จึงไม่แสดงในวงกลม": "so it is left out of the chart", "ตรวจวันที่ฝาก/ถอนในหน้าเงินสด": "check deposit/withdrawal dates in Cash", "สัดส่วนคิดจากของที่ถือรวมเงินสดในโบรก": "Shares are of holdings plus broker cash", "มูลค่าพอร์ตด้านบนไม่รวมเงินสด": "the portfolio value above excludes cash", "คงเหลือในพอร์ต": "Holdings value", "รวมทั้งพอร์ต": "Whole portfolio", "เงินลงทุน": "invested", "กำไร": "Profit", "แสดงเฉพาะในการ์ดรวม เพราะเงินที่แลกข้ามสกุลทำให้กำไรรายสกุลไม่ตรงความจริง": "shown only on the total card, because exchanges between currencies make per-currency profit misleading"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
+{const N={'ทุกโบรก':'All brokers'};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
+{const N={"ตามโบรก": "Broker default", "แถว └": "Rows └", "ตั้งข้อยกเว้นรายประเภทในโบรกนั้น เช่น Dime ใช้ FIFO แต่ทองใช้ต้นทุนเฉลี่ย": "set an exception per asset type at that broker, e.g. Dime uses FIFO but gold uses average cost", "ผลตอบแทนรวมต่อปี": "Total annual return", "ยังไม่มีมูลค่าพอร์ตตอนต้นปี": "No portfolio value at the start of this year yet", "เทียบมูลค่าพอร์ตตอนต้นปีกับปลายปี หักเงินฝาก/ถอนระหว่างปี": "Start-of-year vs end-of-year value, net of deposits/withdrawals", "เริ่มคำนวณได้ตั้งแต่ปีถัดจากปีที่เริ่มเก็บมูลค่าพอร์ต": "is available from the year after portfolio values start being kept", "เริ่มเก็บ": "since", "ระบบเก็บมูลค่าพอร์ตอัตโนมัติทุกครั้งที่บันทึก และทุกวันในเดือนธันวาคมที่เปิดโปรแกรม": "the value is kept automatically on every save and each day you open the app in December"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
 const I18N_RE=/[฀-๿]+(?:[ ]+[฀-๿]+)*/g,I18N_KEYS=Object.keys(I18N_EN).sort((a,b)=>b.length-a.length),I18N_C=new Map();
 function trRun(r){if(I18N_EN[r]!==undefined)return I18N_EN[r];if(I18N_C.has(r))return I18N_C.get(r);
   const out=[];let i=0;while(i<r.length){if(r[i]===' '){i++;continue}const k=I18N_KEYS.find(k=>r.startsWith(k,i));if(!k){I18N_C.set(r,null);return null}out.push(I18N_EN[k]);i+=k.length}
@@ -562,7 +581,7 @@ const SAMPLE=()=>[
 
 let S={items:[],fx:{...DEF_FX},sample:false,cfg:{bcost:{}}};
 S.cash=S.cash||[];
-let incYr='',incKind='',incBy='asset',view='row',detKey=null,feeYr='',txEdit=null,filt=new Set(),srt={k:null,d:-1},bf=new Set(),q='',editId=null,txId=null,undo=null,ref=null,saveT=null,dl=null,CM=new Map();
+let incYr='',incKind='',incBy='asset',view='row',detKey=null,detBk='',feeYr='',txEdit=null,filt=new Set(),srt={k:null,d:-1},bf=new Set(),q='',editId=null,txId=null,undo=null,ref=null,saveT=null,dl=null,CM=new Map();
 const $=id=>document.getElementById(id);
 const nf=(v,d=2)=>new Intl.NumberFormat('th-TH',{minimumFractionDigits:0,maximumFractionDigits:d}).format(v||0);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -585,8 +604,9 @@ const feeOf=(f,u,q,p)=>{const v=+f||0;return u==='p'?Math.round(q*p*v/100*100)/1
 
 // cost method per broker: 'avg' (default) or 'fifo'
 // per broker: average cost shown without fees (like Dime) or with fees (default); profit always includes fees
-const feeEx=h=>!!(S.cfg&&S.cfg.bfee&&S.cfg.bfee[brk(h)]==='ex');
-const costM=h=>(S.cfg&&S.cfg.bcost&&S.cfg.bcost[brk(h)])==='fifo'?'fifo':'avg';
+const tkey=h=>brk(h)+'|'+(h.type||''),tOv=(k,h)=>h.type&&S.cfg&&S.cfg[k]?S.cfg[k][tkey(h)]:undefined;
+const feeEx=h=>{const t=tOv('tfee',h);return t?t==='ex':!!(S.cfg&&S.cfg.bfee&&S.cfg.bfee[brk(h)]==='ex')};
+const costM=h=>{const t=tOv('tcost',h);return t?t:(S.cfg&&S.cfg.bcost&&S.cfg.bcost[brk(h)])==='fifo'?'fifo':'avg'};
 // upTo: only transactions on or before this date (YYYY-MM-DD)
 function calc(h,upTo){
   const fifo=costM(h)==='fifo',gsb=h.type==='gsb';
@@ -684,7 +704,7 @@ function render(){
   const R=sum(it,'realT');$('kReal').textContent=sign(R)+nf(R,0);$('kReal').className=cls(R);
   $('kFee').textContent=nf(sum(it,'feesT'),0);
   {const I=sum(it,'incT'),A=P+R+I;$('kInc').textContent=(I?'+':'')+nf(I,0);$('kInc').className=cls(I);$('kAll').textContent=sign(A)+nf(A,0);$('kAll').className=cls(A);
-    const G=grossOf(cb),xr=xirr(flowsOf(cb,VH+CASH));$('kAllP').innerHTML=(G>0?`<b class="${cls(A)}" style="display:inline;font-size:15px">${sign(A)}${nfp(A/G*100)}%</b> ของเงินที่ใส่เข้าพอร์ตทั้งหมด ${nf(G,0)} บาท`:'ที่ยังถือ + ที่ขายแล้ว + รายได้ที่รับ')+`<span style="display:block;margin-top:4px">ผลตอบแทนต่อปี (XIRR) <b class="${xr==null?'':cls(xr)}" style="display:inline;font-size:15px">${xirrTxt(xr)}</b> · เงินสดคงเหลือ ${nf(CASH,0)} บาท <button type="button" class="lnk" id="bYr" data-en="By year / broker →">ดูรายปี / รายโบรก →</button></span>`}
+    const G=grossOf(cb),xr=xirr(flowsOf(cb,VH+CASH));$('kAllP').innerHTML=(G>0?`<b class="${cls(A)}" style="display:inline;font-size:15px">${sign(A)}${nfp(A/G*100)}%</b> ของเงินที่ใส่เข้าพอร์ตทั้งหมด ${nf(G,0)} บาท`:'ที่ยังถือ + ที่ขายแล้ว + รายได้ที่รับ')+`<span style="display:block;margin-top:4px">ผลตอบแทนรวมต่อปี (XIRR) <b class="${xr==null?'':cls(xr)}" style="display:inline;font-size:15px">${xirrTxt(xr)}</b> · เงินสดคงเหลือ ${nf(CASH,0)} บาท <button type="button" class="lnk" id="bYr" data-en="By year / broker →">ดูรายปี / รายโบรก →</button></span>`}
   {const est=it.reduce((a,h)=>a+c(h).vT*(+h.rate||0)/100,0);$('kInt').textContent=nf(est,0);$('kIntBox').hidden=!est;$('kAllBox').style.gridColumn=est?'1/-1':''}
   {const sp=sum(it,'procT'),sc=sum(it,'soldCT'),sr=sum(it,'realT'),n=it.reduce((a,h)=>a+h.txns.filter(t=>t.side==='sell').length,0);
     const I2=sum(it,'incT'),ni=it.reduce((a,h)=>a+h.txns.filter(t=>t.side==='inc').length,0),ST=sr+I2;
@@ -694,15 +714,18 @@ function render(){
     $('sNote').textContent=[n?'ขายไป '+n+' ครั้ง (ยอดขายหักค่าธรรมเนียมแล้ว)':'',ni?'รับปันผล/ดอกเบี้ย/รางวัล '+ni+' ครั้ง':'','เงินที่ได้อยู่ในเงินสดของโบรกแล้ว'].filter(Boolean).join(' · ')}
   $('sampleNote').hidden=!S.sample;
   const g=TYPES.map(t=>{const xs=it.filter(h=>h.type===t.k&&c(h).q>0);return{...t,v:sum(xs,'vT'),c:sum(xs,'cT'),n2:xs.length}}).filter(t=>t.n2).sort((a,b)=>b.v-a.v);
-  const pct=v=>V?v/V*100:0;
+  const CASHP=Math.max(CASH,0),VD=V+CASHP;if(CASHP>0.5)g.push({k:'cash',n:'เงินสดในโบรก',v:CASHP,c:CASHP,n2:cb.filter(b=>b.cash>0.005).length,unit:'บัญชี',cash:true});
+  const pct=v=>VD?v/VD*100:0;
   {const R0=78,CIR=2*Math.PI*R0,live=g.filter(t=>t.v>0);let off=0,ang=-Math.PI/2;
-    const seg=live.map(t=>{const f=V?t.v/V:0,len=f*CIR,gap=live.length>1&&len>4?2:0,mid=ang+f*Math.PI;ang+=f*2*Math.PI;
+    const seg=live.map(t=>{const f=VD?t.v/VD:0,len=f*CIR,gap=live.length>1&&len>4?2:0,mid=ang+f*Math.PI;ang+=f*2*Math.PI;
       const c=`<circle class="sg" r="${R0}" cx="110" cy="110" fill="none" stroke="var(--c-${t.k})" stroke-width="34" stroke-dasharray="${Math.max(len-gap,0.01)} ${CIR}" stroke-dashoffset="${-off}" transform="rotate(-90 110 110)"><title>${t.n} ${nfp(f*100)}% · ${nf(t.v,0)} บาท</title></circle>`
         +(f>=0.06?`<text x="${110+R0*Math.cos(mid)}" y="${110+R0*Math.sin(mid)+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" pointer-events="none">${nf(f*100,0)}%</text>`:'');off+=len;return c}).join('');
     const big=V>=1e6?(V/1e6).toLocaleString(LOC(),{minimumFractionDigits:2,maximumFractionDigits:2})+'M':nf(V,0);
     $('strip').innerHTML=(live.length?seg:`<circle r="${R0}" cx="110" cy="110" fill="none" stroke="var(--plane)" stroke-width="34"/>`)
-      +`<text x="110" y="102" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">มูลค่ารวม</text><text x="110" y="126" text-anchor="middle" font-size="${big.length>9?18:22}" font-weight="700" fill="currentColor">${big}</text><text x="110" y="144" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">บาท</text>`}
-  $('rows').innerHTML=g.length?g.map(t=>{const p=t.v-t.c;return`<div class="lg"><i style="background:var(--c-${t.k})"></i><span class="ln">${t.n}</span><span class="lp">${nfp(pct(t.v))}%</span><span class="lv">${nf(t.v,0)} บาท <span class="${cls(p)}">${sign(p)}${nf(p,0)}</span> · ${t.n2} ${t.unit||'รายการ'}</span></div>`}).join(''):'<div class="empty">ยังไม่มีรายการ</div>';
+      +`<text x="110" y="102" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">มูลค่ารวม</text><text x="110" y="126" text-anchor="middle" font-size="${big.length>9?18:22}" font-weight="700" fill="currentColor">${big}</text><text x="110" y="144" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${CASHP>0.5?'บาท · ไม่รวมเงินสด':'บาท'}</text>`}
+  $('rows').innerHTML=(g.length?g.map(t=>{const p=t.v-t.c;return`<div class="lg"><i style="background:var(--c-${t.k})"></i><span class="ln">${t.n}</span><span class="lp">${nfp(pct(t.v))}%</span><span class="lv">${nf(t.v,0)} บาท ${t.cash?`· ${t.n2} ${t.unit} · <button type="button" class="lnk" data-opencash>ดูเงินสด</button>`:`<span class="${cls(p)}">${sign(p)}${nf(p,0)}</span> · ${t.n2} ${t.unit||'รายการ'}`}</span></div>`}).join(''):'<div class="empty">ยังไม่มีรายการ</div>')
+    +(CASH<-0.5?`<div class="sub dn" style="margin-top:8px">เงินสดในโบรกติดลบ ${nf(CASH,0)} บาท จึงไม่แสดงในวงกลม · ตรวจวันที่ฝาก/ถอนในหน้าเงินสด</div>`:'')
+    +(CASHP>0.5?`<div class="sub" style="margin-top:8px">สัดส่วนคิดจากของที่ถือรวมเงินสดในโบรก ${nf(VD,0)} บาท · มูลค่าพอร์ตด้านบนไม่รวมเงินสด</div>`:'');
   const t0=new Date(today());
   const ms=it.filter(h=>h.mat&&c(h).q>0).map(h=>({h,days:Math.round((new Date(h.mat)-t0)/864e5)})).sort((a,b)=>a.days-b.days);
   $('matBand').hidden=!ms.length;
@@ -712,7 +735,7 @@ function render(){
     const tv=TYPES.map(t=>({k:t.k,v:sum(xs.filter(h=>h.type===t.k),'vT')})).filter(x=>x.v>0);
     return{b,v:vh,vh,cs,cash:bb.filter(x=>Math.abs(x.cash)>0.005),c:cc,p:vh-cc,fee:sum(xs,'feesT'),n:xs.filter(h=>c(h).q>0).length,tv,xr:xirr(flowsOf(bb,vh+cs))}}).sort((a,b)=>b.v-a.v);
   
-  $('brk').innerHTML=bks.length?bks.map(x=>`<button class="bk" data-b="${esc(x.b)}" aria-pressed="${bf.has(x.b)}"><span class="t">${esc(x.b)}<span>${nfp(VA?x.v/VA*100:0)}% ของพอร์ต</span></span><span class="vv">${nf(x.v,0)}</span><span class="mini">${x.tv.map(t=>`<span style="width:${x.v?t.v/x.v*100:0}%;background:var(--c-${t.k})"></span>`).join('')}</span><span class="ss"><span class="${cls(x.p)}">${x.c?sign(x.p)+nf(x.p,0)+' ('+sign(x.p)+nfp(x.p/x.c*100)+'%)':'—'}</span><span>${x.n} รายการ</span><span>ค่าธรรมเนียม ${nf(x.fee,0)}</span>${costM({acc:x.b})==='fifo'?'<span>FIFO</span>':''}${feeEx({acc:x.b})?'<span>ทุนไม่รวมค่าธรรมเนียม</span>':''}${x.cash.map(k=>`<span class="cs ${k.cash<-0.005?'dn':''}">เงินสด ${nfm(k.cash)} ${k.cur==='THB'?'บาท':k.cur}</span>`).join('')}${x.xr!=null?`<span class="${cls(x.xr)}">XIRR ${xirrTxt(x.xr)}/ปี</span>`:''}</span></button>`).join(''):'<div class="empty">ยังไม่มีข้อมูล</div>';
+  $('brk').innerHTML=bks.length?bks.map(x=>`<button class="bk" data-b="${esc(x.b)}" aria-pressed="${bf.has(x.b)}"><span class="t">${esc(x.b)}<span>${nfp(VA?x.v/VA*100:0)}% ของพอร์ต</span></span><span class="vv">${nf(x.v,0)}</span><span class="mini">${x.tv.map(t=>`<span style="width:${x.v?t.v/x.v*100:0}%;background:var(--c-${t.k})"></span>`).join('')}</span><span class="ss"><span class="${cls(x.p)}">${x.c?sign(x.p)+nf(x.p,0)+' ('+sign(x.p)+nfp(x.p/x.c*100)+'%)':'—'}</span><span>${x.n} รายการ</span><span>ค่าธรรมเนียม ${nf(x.fee,0)}</span>${x.cash.map(k=>`<span class="cs ${k.cash<-0.005?'dn':''}">เงินสด ${nfm(k.cash)} ${k.cur==='THB'?'บาท':k.cur}</span>`).join('')}${x.xr!=null?`<span class="${cls(x.xr)}">XIRR ${xirrTxt(x.xr)}/ปี</span>`:''}</span></button>`).join(''):'<div class="empty">ยังไม่มีข้อมูล</div>';
   $('accList').innerHTML=bks.filter(x=>x.b!==NOBRK).map(x=>`<option value="${esc(x.b)}">`).join('');
   // table
   const pool=it;
@@ -765,7 +788,7 @@ function describe(a,b){const out=[];const am=new Map(((a&&a.items)||[]).map(h=>[
 function saveToast(ok,desc,extra){const d=desc.length?desc.slice(0,3).join(' · ')+(desc.length>3?' และอีก '+(desc.length-3)+' อย่าง':''):'ข้อมูล';
   if(ok&&undo&&$('toast').classList.contains('on')&&!$('toastT').textContent.includes('✓')){$('toastT').textContent+=' · บันทึกแล้ว ✓';return}
   toast(ok?'✓ บันทึกสำเร็จ: '+d:'✗ บันทึกไม่สำเร็จ: '+d+(extra?' ('+extra+')':''),null,ok?'ok':'bad')}
-let REV=0,saving=null,RO=false,pendingRemote=null,ME=null;const APPV='1.6.0';
+let REV=0,saving=null,RO=false,pendingRemote=null,ME=null;const APPV='1.8.0';
 const hm=()=>new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
 const ROLE_TH={admin:'ผู้ดูแล (admin)',creator:'ผู้แก้ไข (creator)',viewer:'ผู้ดู (viewer)'};
 const CAN_EDIT=()=>!!ME&&ME.role!=='viewer'&&!!ME.scope&&(ME.scope.fullEdit||ME.scope.rules.some(r=>r.l==='edit'));
@@ -790,7 +813,12 @@ window.addEventListener('pagehide',()=>{flush()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else pull()});
 window.addEventListener('focus',()=>pull());
 setInterval(()=>{if(document.visibilityState==='visible')pull()},30000);
-function commit(){S.sample=false;persist();render()}
+// value of the whole portfolio per broker (THB) kept once per year: the last one of a year is that year's closing value
+const canSnap=()=>typeof ME==='undefined'||!ME||!!(ME.scope&&ME.scope.fullEdit);
+function snapTake(){if(S.sample||!canSnap())return;const b={},r2=v=>Math.round(v*100)/100,g=k=>b[k]=b[k]||{h:0,c:0};
+  for(const h of S.items)g(brk(h)).h+=calc(h).vT;for(const x of cashBook(S.items,S.cash||[]))g(x.acc).c+=x.cash*rate(x.cur);
+  for(const k in b){b[k].h=r2(b[k].h);b[k].c=r2(b[k].c)}S.cfg=S.cfg||{};S.cfg.snap={...(S.cfg.snap||{}),[today().slice(0,4)]:{at:today(),b}}}
+function commit(){S.sample=false;snapTake();persist();render()}
 function realize(){if(S.sample){S.items=[];S.cash=[];S.sample=false}}
 function snap(){return JSON.parse(JSON.stringify(S))}
 function restore(o){S=o;fillCur();persist();render()}
@@ -798,7 +826,7 @@ let askFn=null;
 function ask(t,m,ok,fn){$('askT').textContent=t;$('askM').textContent=m;$('askYes').textContent=ok;askFn=fn;$('ovAsk').classList.add('on');setTimeout(()=>$('askNo').focus(),30)}
 function askOff(){$('ovAsk').classList.remove('on');askFn=null}
 function open(id){$(id).classList.add('on')}
-function close(){detKey=null;cbk='';askOff();document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));txId=null}
+function close(){detKey=null;detBk='';cbk='';askOff();document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'));txId=null}
 function toast(t,u,kind){$('toastT').textContent=t;undo=u;$('toastU').hidden=!u;const el=$('toast');el.className='toast on'+(kind?' '+kind:'');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),kind==='bad'?12000:u?7000:4000)}
 function fillCur(){const v=$('iCur').value;$('iCur').innerHTML=Object.keys(S.fx).map(c=>`<option>${c}</option>`).join('');if(v&&S.fx[v])$('iCur').value=v}
 
@@ -904,16 +932,33 @@ function renderYr(){const bs=bf.size?CB.filter(b=>bf.has(b.acc)):CB,its=bf.size?
   const Y={},yr=d=>(d||'').slice(0,4),get=y=>Y[y]=Y[y]||{inn:0,out:0,real:0,inc:0};
   for(const b of bs)for(const f of b.flows){if(!f.d)continue;const v=f.a*rate(b.cur);if(v>0)get(yr(f.d)).inn+=v;else get(yr(f.d)).out-=v}
   for(const h of its){const k=CM.get(h.id),fx=rate(h.cur);for(const x of k.sales)if(x.t.d)get(yr(x.t.d)).real+=(x.proc-x.cost)*fx;for(const t of h.txns)if(t.side==='inc'&&t.d)get(yr(t.d)).inc+=(+t.amt||0)*fx}
-  const ys=Object.keys(Y).filter(Boolean).sort().reverse(),tdy=today();
+  const tdy=today(),SN=(S.cfg&&S.cfg.snap)||{},inScope=k=>!bf.size||bf.has(k),sv=z=>Object.entries(z.b||{}).filter(([k])=>inScope(k)).reduce((a,[,v])=>a+(+v.h||0)+(+v.c||0),0);
+  // total return of a year (Modified Dietz): value at the end of last year -> value now / at year end, net of deposits and withdrawals in between
+  const totY=y=>{const st=SN[String(+y-1)];if(!st)return null;const cur=y===tdy.slice(0,4),en=cur?null:SN[y];if(!cur&&!en)return null;
+    const v0=sv(st),v1=cur?accs.reduce((a,k)=>a+its.filter(h=>brk(h)===k).reduce((s2,h)=>s2+CM.get(h.id).vT,0)+bs.filter(b=>b.acc===k).reduce((s2,b)=>s2+b.cash*rate(b.cur),0),0):sv(en);
+    const D=d=>new Date(d).getTime(),t0=D(st.at),t1=D(cur?tdy:en.at);if(!(t1>t0))return null;
+    let F=0,W=0;for(const b of bs)for(const f of b.flows){if(!f.d||f.d<=st.at||f.d>(cur?tdy:en.at))continue;const v=f.a*rate(b.cur);F+=v;W+=v*(t1-D(f.d))/(t1-t0)}
+    const base=v0+W;return base>0?(v1-v0-F)/base:null};
+  const firstSnap=Object.values(SN).map(z=>z.at).sort()[0];
+  const snapNote=firstSnap?'Total % เริ่มคำนวณได้ตั้งแต่ปีถัดจากปีที่เริ่มเก็บมูลค่าพอร์ต (เริ่มเก็บ '+new Date(firstSnap).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'2-digit'})+') · ระบบเก็บมูลค่าพอร์ตอัตโนมัติทุกครั้งที่บันทึก และทุกวันในเดือนธันวาคมที่เปิดโปรแกรม':'';
+  const ys=Object.keys(Y).filter(Boolean).sort().reverse();
   // average money invested during the year (net deposits weighted by days)
   const fl=bs.flatMap(b=>b.flows.map(f=>({d:f.d||'0000',v:f.a*rate(b.cur)}))).sort((a,b)=>a.d.localeCompare(b.d));
   const avgCap=y=>{const s0=y+'-01-01',e0=y===tdy.slice(0,4)?tdy:y+'-12-31',D=d=>new Date(d).getTime();let bal=fl.filter(f=>f.d<s0).reduce((a,f)=>a+f.v,0),last=D(s0),acc=0;
     for(const f of fl.filter(f=>f.d>=s0&&f.d<=e0)){const t=D(f.d);acc+=bal*(t-last);last=t;bal+=f.v}acc+=bal*(D(e0)+864e5-last);const span=D(e0)+864e5-D(s0);return span>0?acc/span:0};
-  $('yrTbl').innerHTML=ys.length?`<table class="stack"><thead><tr><th>ปี</th><th class="n">ฝากเข้า</th><th class="n">ถอนออก</th><th class="n">เงินลงทุนเฉลี่ยของปี</th><th class="n">กำไรที่ขายแล้ว</th><th class="n">ปันผล/ดอกเบี้ย/รางวัล</th><th class="n">รวมที่รับรู้แล้ว</th><th class="n">% ของเงินลงทุนเฉลี่ย</th></tr></thead><tbody>${ys.map(y=>{const r=Y[y],ac=avgCap(y),t=r.real+r.inc;return`<tr><td><b>${y==='0000'?'ไม่ระบุ':Number(y)+(LANG==='en'?0:543)}</b>${y===tdy.slice(0,4)?'<div class="sub">ถึงวันนี้</div>':''}</td><td class="n">${r.inn?nf(r.inn,0):'—'}</td><td class="n">${r.out?nf(r.out,0):'—'}</td><td class="n">${nf(ac,0)}</td><td class="n ${cls(r.real)}">${Math.abs(r.real)>=0.005?plv(r.real):'—'}</td><td class="n ${cls(r.inc)}">${r.inc?'+'+nf(r.inc,0):'—'}</td><td class="n ${cls(t)}"><b>${Math.abs(t)>=0.005?plv(t):'—'}</b></td><td class="n ${cls(t)}">${ac>0?sign(t)+nfp(t/ac*100)+'%':'—'}</td></tr>`}).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีรายการที่ระบุวันที่</div>'}
+  $('yrTbl').innerHTML=ys.length?`<table class="stack"><thead><tr><th>ปี</th><th class="n">ฝากเข้า</th><th class="n">ถอนออก</th><th class="n">เงินลงทุนเฉลี่ยของปี</th><th class="n">กำไรที่ขายแล้ว</th><th class="n">ปันผล/ดอกเบี้ย/รางวัล</th><th class="n">รวมที่รับรู้แล้ว</th><th class="n">Realized %</th><th class="n">Total %</th></tr></thead><tbody>${ys.map(y=>{const r=Y[y],ac=avgCap(y),t=r.real+r.inc;return`<tr><td><b>${y==='0000'?'ไม่ระบุ':Number(y)+(LANG==='en'?0:543)}</b>${y===tdy.slice(0,4)?'<div class="sub">ถึงวันนี้</div>':''}</td><td class="n">${r.inn?nf(r.inn,0):'—'}</td><td class="n">${r.out?nf(r.out,0):'—'}</td><td class="n">${nf(ac,0)}</td><td class="n ${cls(r.real)}">${Math.abs(r.real)>=0.005?plv(r.real):'—'}</td><td class="n ${cls(r.inc)}">${r.inc?'+'+nf(r.inc,0):'—'}</td><td class="n ${cls(t)}"><b>${Math.abs(t)>=0.005?plv(t):'—'}</b></td><td class="n ${cls(t)}">${ac>0?sign(t)+nfp(t/ac*100)+'%':'—'}</td>${(()=>{const x=totY(y);return`<td class="n ${x==null?'':cls(x)}" title="${x==null?'ยังไม่มีมูลค่าพอร์ตตอนต้นปี':'เทียบมูลค่าพอร์ตตอนต้นปีกับปลายปี หักเงินฝาก/ถอนระหว่างปี (Modified Dietz)'}"><b>${x==null?'—':sign(x)+nfp(x*100)+'%'}</b></td>`})()}</tr>`}).join('')}</tbody></table><div class="sub" style="margin-top:6px">${snapNote}</div>`:'<div class="empty">ยังไม่มีรายการที่ระบุวันที่</div>'}
 document.addEventListener('click',e=>{if(e.target.closest('#bYr')){renderYr();open('ovYr')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-detbk]');if(b){detBk=b.dataset.detbk;renderDet()}});
 function renderCash(){const bs=CB.filter(b=>!cbk||b.acc===cbk),accs=[...new Set(CB.map(b=>b.acc))];
   $('cashBk').innerHTML=[['','ทุกโบรก'],...accs.map(a=>[a,a])].map(([v,l])=>`<button class="chip" data-cb="${esc(v)}" aria-pressed="${cbk===v}">${esc(l)}</button>`).join('');
-  $('cashBal').innerHTML=bs.length?bs.map(b=>`<div class="bk" style="cursor:default"><span class="t">${esc(b.acc)}<span>${b.cur}</span></span><span class="vv ${b.cash<-0.005?'dn':''}">${nfm(b.cash)}</span><span class="ss"><span>${b.cur!=='THB'?'≈ '+nf(b.cash*rate(b.cur),0)+' บาท · ':''}เงินลงทุนสุทธิ ${nfm(b.contrib)} ${b.cur}</span></span></div>`).join(''):'<div class="empty">ยังไม่มีเงินสด</div>';
+  const hv=b=>S.items.filter(h=>brk(h)===b.acc&&(h.cur||'THB')===b.cur).reduce((a,h)=>a+(CM.get(h.id)?.vT||0),0)/rate(b.cur);
+  const ln=(l,v,c2)=>`<span class="cl"><span>${l}</span><b class="${c2||''}">${v}</b></span>`;
+  const card=(title,cur,cash,hold,inv,thb,tot)=>{const g=cash+hold-inv,u=cur==='THB'?'':' '+cur;
+    return`<div class="bk cc${tot?' tot':''}" style="cursor:default"><span class="t">${esc(title)}<span>${tot?'บาท':cur}</span></span>
+      <span class="cls2">${ln('เงินสด',nfm(cash)+u,'big '+(cash<-0.005?'dn':''))}${ln('คงเหลือในพอร์ต',nfm(hold)+u)}${ln('เงินลงทุนสุทธิ',nfm(inv)+u)}${tot?ln('กำไร',(g<0?'−':'+')+nfm(Math.abs(g))+u+(inv>0.005?' ('+(g<0?'−':'+')+nfp(Math.abs(g)/inv*100)+'%)':''),cls(g)):''}</span>
+      ${thb?`<span class="ss"><span>≈ เงินสด ${nf(cash*rate(cur),0)} บาท · คงเหลือในพอร์ต ${nf(hold*rate(cur),0)} บาท · เงินลงทุน ${nf(inv*rate(cur),0)} บาท</span></span>`:''}</div>`};
+  const tC=bs.reduce((a,b)=>a+b.cash*rate(b.cur),0),tH=bs.reduce((a,b)=>a+hv(b)*rate(b.cur),0),tI=bs.reduce((a,b)=>a+b.contrib*rate(b.cur),0);
+  $('cashBal').innerHTML=bs.length?card(cbk?'รวม '+cbk:'รวมทั้งพอร์ต','THB',tC,tH,tI,false,true)+bs.map(b=>card(b.acc,b.cur,b.cash,hv(b),b.contrib,b.cur!=='THB')).join('')+'<div class="sub" style="grid-column:1/-1">กำไร = เงินสด + คงเหลือในพอร์ต − เงินลงทุนสุทธิ · แสดงเฉพาะในการ์ดรวม เพราะเงินที่แลกข้ามสกุลทำให้กำไรรายสกุลไม่ตรงความจริง</div>':'<div class="empty">ยังไม่มีเงินสด</div>';
   const led=bs.flatMap(b=>b.led.map(l=>({...l,acc:b.acc,cur:b.cur}))).sort((a,b)=>b.d.localeCompare(a.d));
   const dd=d=>d?new Date(d).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'2-digit'}):'ไม่ระบุ';
   $('cashLed').innerHTML=led.length?`<table class="stack"><thead><tr><th>วันที่</th><th>โบรกเกอร์</th><th>รายการ</th><th class="n">เข้า</th><th class="n">ออก</th><th class="n">คงเหลือ</th><th></th></tr></thead><tbody>${led.map(l=>`<tr><td>${dd(l.d)}</td><td>${esc(l.acc)} <span class="sub">${l.cur}</span></td><td>${l.auto?'<span class="sub">'+esc(l.label)+'</span>':esc(l.label)}${l.c&&l.c.note?`<div class="sub">${esc(l.c.note)}</div>`:''}</td><td class="n up">${l.in?'+'+nfm(l.in):''}</td><td class="n dn">${l.out?'−'+nfm(l.out):''}</td><td class="n">${nfm(l.bal)}</td><td>${l.c?`<div class="acts"><button class="chip" data-cdel="${l.c.id}">ลบ</button></div>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีความเคลื่อนไหว</div>'}
@@ -923,6 +968,7 @@ function syncXR(){const a=+$('cM').value,b=+$('cM2').value;$('cXR').textContent=
 $('cC').onchange=syncCK;$('cM').addEventListener('input',syncXR);$('cM2').addEventListener('input',syncXR);
 $('cK').onchange=syncCK;
 $('bCash').onclick=()=>openCash();
+document.addEventListener('click',e=>{if(e.target.closest('[data-opencash]'))openCash()});
 $('fCash').onsubmit=e=>{e.preventDefault();const amt=+$('cM').value;if(!(amt>=0)||($('cK').value!=='set'&&!amt)){$('cashMsg').textContent='ใส่จำนวนเงินให้ถูกต้อง';return}
   if($('cK').value==='xch'){const a2=+$('cM2').value;if(!(a2>0)){$('cashMsg').textContent='ใส่จำนวนเงินที่ได้รับ';return}realize();S.cash=S.cash||[];const acc=$('cA').value.trim()||NOBRK,from=$('cC').value,to=from==='USD'?'THB':'USD';S.cash.push({id:uid(),d:$('cD').value,acc,cur:from,kind:'xch',amt,to,amt2:a2,note:$('cN').value.trim()||undefined});$('cashMsg').textContent='บันทึกแลกเงิน '+nfm(amt)+' '+from+' → '+nfm(a2)+' '+to+' ที่ '+acc+' แล้ว';$('cM').value='';$('cM2').value='';$('cN').value='';syncXR();commit();renderCash();return}
   realize();S.cash=S.cash||[];const acc=$('cA').value.trim()||NOBRK;S.cash.push({id:uid(),d:$('cD').value,acc,cur:$('cC').value,kind:$('cK').value,amt,note:$('cN').value.trim()||undefined});
@@ -932,8 +978,11 @@ let detRO=null;
 let zOpen=false;try{zOpen=localStorage.getItem('pd-zopen')==='1'}catch(e){}
 document.addEventListener('click',e=>{if(!e.target.closest('#zTog'))return;zOpen=!zOpen;try{localStorage.setItem('pd-zopen',zOpen?'1':'0')}catch(_){}render()});
 // asset detail
-function renderDet(){const hs=S.items.filter(h=>pkey(h)===detKey);if(!hs.length){close();return}
-  const h=hs[0],ks=hs.map(calc),sm=f=>ks.reduce((a,k)=>a+k[f],0),qq=sm('q'),cn=sm('c'),avg=qq?cn/qq:0,avgX=qq?sm('cx')/qq:0,avgD=qq?sm('cD')/qq:0,exAll=ks.every(k=>k.feeEx),pl=sm('plT'),cT=sm('cT'),re=sm('realT'),inc=sm('incT'),tot=pl+re+inc,u=h.type==='au'?' ออนซ์':'';
+function renderDet(){const all=S.items.filter(h=>pkey(h)===detKey);if(!all.length){close();return}
+  const bks=[...new Set(all.map(brk))].sort();if(detBk&&!bks.includes(detBk))detBk='';
+  $('detB2').innerHTML=bks.length>1?`<button type="button" class="chip" data-detbk="" aria-pressed="${!detBk}">ทุกโบรก</button>`+bks.map(b=>`<button type="button" class="chip" data-detbk="${esc(b)}" aria-pressed="${detBk===b}">${esc(b)}</button>`).join(''):'';$('detB2').hidden=bks.length<2;
+  const hs=detBk?all.filter(h=>brk(h)===detBk):all;
+  const h=hs[0],ks=hs.map(x=>calc(x)),sm=f=>ks.reduce((a,k)=>a+k[f],0),qq=sm('q'),cn=sm('c'),avg=qq?cn/qq:0,avgX=qq?sm('cx')/qq:0,avgD=qq?sm('cD')/qq:0,exAll=ks.every(k=>k.feeEx),pl=sm('plT'),cT=sm('cT'),re=sm('realT'),inc=sm('incT'),tot=pl+re+inc,u=h.type==='au'?' ออนซ์':'';
   $('detT').textContent=h.name;
   {const ns=hs.map(salakOf).filter(Boolean).join('\n');$('detN').hidden=!ns;$('detN').innerHTML=ns?'<b>เลขฉลาก</b> '+esc(ns.split('\n').join(' · '))+' <span class="sub">(รวม '+nf(salakCount(ns),0)+' ฉบับ)</span>':''}
   $('detS').textContent=`${TN[h.type]?.n||''} · ราคาล่าสุด ${nf(h.price,4)} ${h.cur} (${ago(Math.min(...hs.map(x=>x.pxAt||0))||0)}) · ${hs.length} โบรกเกอร์`;
@@ -1082,7 +1131,7 @@ document.body.addEventListener('click',e=>{
   else if(t.dataset.b){const b=t.dataset.b;if(b==='all')bf.clear();else if(bf.has(b))bf.delete(b);else bf.add(b);render()}
   else if(t.dataset.e)openItem(t.dataset.e);
   else if(t.dataset.view){view=t.dataset.view;render()}
-  else if(t.dataset.g){detKey=t.dataset.g;renderDet();open('ovDet')}
+  else if(t.dataset.g){detKey=t.dataset.g;detBk=bf.size===1?[...bf][0]:'';renderDet();open('ovDet')}
   else if(t.dataset.t){if($('ovDet').classList.contains('on')){close();detKey=null}openTx(t.dataset.t)}
   else if(t.dataset.cur){const h=S.items.find(x=>x.id===txId);if(h&&h.cur!==t.dataset.cur){const o=snap();h.cur=t.dataset.cur;if(!S.fx[h.cur])S.fx[h.cur]=DEF_FX[h.cur]||1;commit();toast('เปลี่ยน '+h.name+' เป็น '+h.cur+' แล้ว',()=>restore(o))}}
   else if(t.dataset.yr!==undefined){feeYr=t.dataset.yr;renderFee()}
@@ -1100,11 +1149,14 @@ $('bPx').onclick=()=>openPx();
 $('fPx').onsubmit=e=>{e.preventDefault();const o=snap();let n=0;document.querySelectorAll('#pxFx [data-fx]').forEach(i=>{if(i.value!==''&&+i.value>0&&+i.value!==+S.fx[i.dataset.fx]){S.fx[i.dataset.fx]=+i.value;n++}});document.querySelectorAll('#pxList [data-p]').forEach(i=>{const h=S.items.find(y=>y.id===i.dataset.p);if(h&&i.value!==''&&+i.value!==+h.price){setPxAll(h,+i.value);n++}});close();if(n){commit();toast('อัปเดตราคาและค่าเงิน '+n+' รายการแล้ว',()=>restore(o))}};
 
 // fx
-$('bCostM').onclick=()=>{const bs=[...new Set(S.items.map(brk))].sort((a,b)=>a.localeCompare(b,'th'));
-  $('costL').innerHTML=bs.length?`<table class="stack"><thead><tr><th>โบรกเกอร์</th><th>วิธีคิดต้นทุน</th><th>ค่าธรรมเนียมในทุน</th></tr></thead><tbody>${bs.map(b=>`<tr><td><b>${esc(b)}</b></td><td><select data-cm="${esc(b)}"><option value="avg">ต้นทุนเฉลี่ย</option><option value="fifo" ${costM({acc:b})==='fifo'?'selected':''}>FIFO (ซื้อก่อนขายก่อน)</option></select></td><td><select data-cf="${esc(b)}"><option value="in">รวมค่าธรรมเนียม</option><option value="ex" ${feeEx({acc:b})?'selected':''}>ไม่รวม (แบบ Dime)</option></select></td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีโบรกเกอร์</div>';open('ovCost')};
+$('bCostM').onclick=()=>{S.cfg=S.cfg||{};const bs=[...new Set(S.items.map(brk))].sort((a,b)=>a.localeCompare(b,'th'));
+  $('costL').innerHTML=bs.length?`<table class="stack"><thead><tr><th>โบรกเกอร์</th><th>วิธีคิดต้นทุน</th><th>ค่าธรรมเนียมในทุน</th></tr></thead><tbody>${bs.map(b=>`<tr><td><b>${esc(b)}</b></td><td><select data-cm="${esc(b)}"><option value="avg">ต้นทุนเฉลี่ย</option><option value="fifo" ${costM({acc:b})==='fifo'?'selected':''}>FIFO (ซื้อก่อนขายก่อน)</option></select></td><td><select data-cf="${esc(b)}"><option value="in">รวมค่าธรรมเนียม</option><option value="ex" ${feeEx({acc:b})?'selected':''}>ไม่รวม (แบบ Dime)</option></select></td></tr>`+[...new Set(S.items.filter(h=>brk(h)===b&&h.type!=='cs').map(h=>h.type))].sort().map(t=>{const k=b+'|'+t,tc=(S.cfg.tcost||{})[k]||'',tf=(S.cfg.tfee||{})[k]||'';
+      return`<tr class="trow"><td class="sub">└ ${TN[t]?.n||t}</td><td><select data-tcm="${esc(k)}"><option value="">ตามโบรก</option><option value="avg" ${tc==='avg'?'selected':''}>ต้นทุนเฉลี่ย</option><option value="fifo" ${tc==='fifo'?'selected':''}>FIFO</option></select></td><td><select data-tcf="${esc(k)}"><option value="">ตามโบรก</option><option value="in" ${tf==='in'?'selected':''}>รวมค่าธรรมเนียม</option><option value="ex" ${tf==='ex'?'selected':''}>ไม่รวมค่าธรรมเนียม</option></select></td></tr>`}).join('')).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีโบรกเกอร์</div>';open('ovCost')};
 $('fCost').onsubmit=e=>{e.preventDefault();const o=snap();S.cfg=S.cfg||{};const bc={};document.querySelectorAll('[data-cm]').forEach(x=>{if(x.value==='fifo')bc[x.dataset.cm]='fifo'});
   for(const [k,v] of Object.entries((S.cfg.bcost)||{}))if(!(k in bc)&&![...document.querySelectorAll('[data-cm]')].some(x=>x.dataset.cm===k))bc[k]=v;
-  S.cfg.bcost=bc;const bfe={...(S.cfg.bfee||{})};document.querySelectorAll('[data-cf]').forEach(x=>{if(x.value==='ex')bfe[x.dataset.cf]='ex';else delete bfe[x.dataset.cf]});S.cfg.bfee=bfe;close();commit();toast('บันทึกวิธีคิดต้นทุนแล้ว',()=>restore(o))};
+  S.cfg.bcost=bc;const bfe={...(S.cfg.bfee||{})};document.querySelectorAll('[data-cf]').forEach(x=>{if(x.value==='ex')bfe[x.dataset.cf]='ex';else delete bfe[x.dataset.cf]});S.cfg.bfee=bfe;
+  for(const [a,k] of [['data-tcm','tcost'],['data-tcf','tfee']]){const m={...(S.cfg[k]||{})};document.querySelectorAll('['+a+']').forEach(x=>{const key=x.getAttribute(a);if(x.value)m[key]=x.value;else delete m[key]});S.cfg[k]=m}
+  close();commit();toast('บันทึกวิธีคิดต้นทุนแล้ว',()=>restore(o))};
 $('bFx').onclick=()=>{$('fxF').innerHTML=Object.keys(S.fx).filter(c=>c!=='THB').map(c=>`<label>${c}<input type="number" step="any" min="0" data-c="${c}" value="${S.fx[c]}"></label>`).join('');open('ovFx')};
 $('fFx').onsubmit=e=>{e.preventDefault();document.querySelectorAll('#fxF [data-c]').forEach(i=>{if(i.value!=='')S.fx[i.dataset.c]=+i.value});close();persist();render()};
 
@@ -1346,6 +1398,7 @@ function unifyPx(){const m=new Map();let ch=[];for(const h of S.items){const k=p
   for(const hs of m.values()){if(hs.length<2||hs.every(h=>+h.price===+hs[0].price))continue;const best=hs.reduce((a,b)=>(b.pxAt||0)>(a.pxAt||0)?b:a);if(!best.pxAt)continue;
     for(const h of hs)if(+h.price!==+best.price){h.price=+best.price;h.pxAt=best.pxAt;h.pxSrc=best.pxSrc;ch.push(h.name+' ('+brk(h)+')')}}return ch}
 function load(d){if(d&&Array.isArray(d.items)){S=migrate(JSON.parse(JSON.stringify(d)));fillCur();savedSnap=JSON.parse(JSON.stringify(S));
+  if(!S.sample&&!RO&&canSnap()){const y=today().slice(0,4),z=S.cfg&&S.cfg.snap&&S.cfg.snap[y];if(!z||(today().slice(5,7)==='12'&&z.at!==today())){snapTake();setTimeout(()=>persist(),0)}}
   const ch=unifyPx();if(ch.length&&!S.sample&&CAN_EDIT()){log('unify '+ch.join(', '));setTimeout(()=>persist(),0)}}render()}
 render();
 dl={save:async({filename,data})=>{const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);return{status:'saved'}}};
@@ -1363,6 +1416,23 @@ function setupUser(me){$('appName').textContent=me.app||'PortDee';document.title
   $('verTxt').textContent=(me.app||'PortDee')+' v'+(me.version||APPV);render()}
 $('bAcct').onclick=()=>{$('acW').textContent=ME?ME.displayName+' ('+ME.username+') · '+(ME.isOwner?'เจ้าของระบบ (admin)':ROLE_TH[ME.role]):'';open('ovAcct')};
 $('acPw').onclick=()=>{close();['pwC','pwN','pwN2'].forEach(i=>$(i).value='');$('pwMsg').textContent='';open('ovPw');setTimeout(()=>$('pwC').focus(),30)};
+// fingerprint / Face ID (passkeys)
+const loadWA=()=>window.SimpleWebAuthnBrowser?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='/vendor/webauthn.min.js';s.onload=ok;s.onerror=()=>no(new Error('โหลดตัวช่วยสแกนนิ้วไม่สำเร็จ'));document.head.appendChild(s)});
+const pkErr=e=>e&&e.name==='NotAllowedError'?'ยกเลิก หรือหมดเวลา ลองใหม่อีกครั้ง':e&&e.name==='InvalidStateError'?'เครื่องนี้เปิดใช้ไว้แล้ว':e&&e.name==='NotSupportedError'?'เครื่องหรือเบราว์เซอร์นี้ไม่รองรับ':(e&&e.message)||String(e);
+async function renderPk(){try{const r=await api('/api/passkeys');const fd=d=>d?new Date(d).toLocaleString(LOC(),{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+  $('pkList').innerHTML=r.passkeys.length?`<table class="stack"><thead><tr><th>เครื่อง</th><th>เพิ่มเมื่อ</th><th>ใช้ล่าสุด</th><th></th></tr></thead><tbody>${r.passkeys.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="sub">${fd(p.createdAt)}</td><td class="sub">${fd(p.lastUsedAt)}</td><td><div class="acts"><button type="button" class="chip" data-pkdel="${esc(p.id)}" data-pkname="${esc(p.name)}">ลบ</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่ได้เปิดใช้บนเครื่องไหน</div>'}catch(e){$('pkList').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+$('acPk').onclick=()=>{close();$('pkMsg').textContent='';$('pkPw').value='';$('pkName').value='';const ok=!!window.PublicKeyCredential;$('fPk').hidden=!ok;if(!ok)$('pkMsg').textContent='เบราว์เซอร์นี้ไม่รองรับสแกนนิ้ว / Face ID';renderPk();open('ovPk')};
+$('fPk').onsubmit=async e=>{e.preventDefault();$('pkMsg').textContent='กำลังเปิดใช้… แตะนิ้วหรือสแกนหน้าเมื่อเครื่องถาม';$('pkGo').disabled=true;
+  try{await loadWA();const o=await api('/api/passkeys/options',{method:'POST',body:{password:$('pkPw').value}});const att=await SimpleWebAuthnBrowser.startRegistration({optionsJSON:o});
+    await api('/api/passkeys',{method:'POST',body:{response:att,name:$('pkName').value.trim()}});try{localStorage.setItem('pd-pk','1')}catch(_){}
+    $('pkPw').value='';$('pkName').value='';$('pkMsg').textContent='✓ เปิดใช้แล้ว ครั้งหน้ากด "เข้าด้วยสแกนนิ้ว / Face ID" ที่หน้าเข้าสู่ระบบ';renderPk()}
+  catch(err){$('pkMsg').textContent=pkErr(err)}finally{$('pkGo').disabled=false}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pkdel]');if(!b)return;
+  ask('ลบสแกนนิ้ว / Face ID?','ลบ "'+b.dataset.pkname+'" แล้วเครื่องนั้นต้องเข้าด้วยรหัสผ่าน (เพิ่มใหม่ได้ภายหลัง)','ลบ',async()=>{try{await api('/api/passkeys/'+encodeURIComponent(b.dataset.pkdel),{method:'DELETE'});toast('ลบแล้ว',null,'ok');renderPk();open('ovPk')}catch(err){$('pkMsg').textContent=err.message;open('ovPk')}})});
+{const N={'สแกนนิ้ว / Face ID':'Fingerprint / Face ID','เข้าสู่ระบบด้วยสแกนนิ้ว / Face ID':'Log in with fingerprint / Face ID','เปิดใช้บนเครื่องนี้':'Turn on for this device','ยืนยันรหัสผ่านเพื่อเปิดใช้บนเครื่องนี้':'Confirm your password to turn it on for this device','ชื่อเครื่อง':'Device name','ไม่บังคับ':'optional','เช่น iPhone ของฉัน':'e.g. My iPhone','เครื่อง':'Device','เพิ่มเมื่อ':'Added','ใช้ล่าสุด':'Last used','ยังไม่ได้เปิดใช้บนเครื่องไหน':'Not turned on for any device yet','กำลังเปิดใช้… แตะนิ้วหรือสแกนหน้าเมื่อเครื่องถาม':'Turning on… touch the sensor or scan your face when asked','เปิดใช้แล้ว ครั้งหน้ากด':'Turned on. Next time press','ที่หน้าเข้าสู่ระบบ':'on the login page','เข้าด้วยสแกนนิ้ว / Face ID':'Log in with fingerprint / Face ID','ยกเลิก หรือหมดเวลา ลองใหม่อีกครั้ง':'Cancelled or timed out. Please try again','เครื่องนี้เปิดใช้ไว้แล้ว':'Already turned on for this device','เครื่องหรือเบราว์เซอร์นี้ไม่รองรับ':'This device or browser is not supported','เบราว์เซอร์นี้ไม่รองรับสแกนนิ้ว / Face ID':'This browser does not support fingerprint / Face ID','ลบสแกนนิ้ว / Face ID?':'Remove fingerprint / Face ID?','ลบสแกนนิ้ว / Face ID':'Remove fingerprint / Face ID','แล้วเครื่องนั้นต้องเข้าด้วยรหัสผ่าน':'— that device will need the password again','เพิ่มใหม่ได้ภายหลัง':'you can add it again later','รหัสผ่านไม่ถูกต้อง':'Wrong password','หมดเวลา กรุณาลองใหม่':'Timed out, please try again',
+ 'เปิดใช้ครั้งเดียวต่อเครื่อง ครั้งต่อไปกด':'Turn it on once per device. Next time press','ที่หน้าเข้าสู่ระบบ ไม่ต้องพิมพ์รหัสผ่าน':'on the login page — no password to type','ลายนิ้วมือ':'Your fingerprint','ใบหน้าอยู่ในเครื่องของคุณเท่านั้น ไม่ถูกส่งมาที่เซิร์ฟเวอร์':'face stays on your device and is never sent to the server','รหัสผ่านเดิมยังใช้ได้เสมอ':'your password still works','ทุกครั้งที่เพิ่มหรือลบ ระบบแจ้งเตือนความปลอดภัย':'every add or remove triggers a security alert',
+ 'เพิ่มสแกนนิ้ว/Face ID':'Added fingerprint/Face ID','ลบสแกนนิ้ว/Face ID':'Removed fingerprint/Face ID','สแกนนิ้วที่ไม่ได้เพิ่มผ่านโปรแกรม':'Passkey not added through the program'};
+ for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
 $('acOut').onclick=async()=>{await flush();try{await api('/api/logout',{method:'POST'})}catch(e){}location.href='/login'};
 $('fPw').onsubmit=async e=>{e.preventDefault();if($('pwN').value!==$('pwN2').value){$('pwMsg').textContent='รหัสผ่านใหม่สองช่องไม่ตรงกัน';return}
   try{await api('/api/me/password',{method:'POST',body:{current:$('pwC').value,next:$('pwN').value}});close();toast('✓ เปลี่ยนรหัสผ่านแล้ว',null,'ok')}catch(err){$('pwMsg').textContent=err.message}};
@@ -1405,7 +1475,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-upw],[data
   else if(t.dataset.udis){api('/api/users/'+u.id,{method:'PATCH',body:{disabled:!u.disabled}}).then(()=>{$('usMsg').textContent='✓ '+(u.disabled?'เปิดใช้':'ปิดใช้')+' '+u.username+' แล้ว';loadUsers()}).catch(err=>$('usMsg').textContent=err.message)}
   else if(t.dataset.udel){ask('ลบผู้ใช้ '+u.username+'?','บัญชีนี้จะเข้าระบบไม่ได้อีก ข้อมูลพอร์ตไม่หาย','ลบผู้ใช้',async()=>{try{await api('/api/users/'+u.id,{method:'DELETE'});open('ovUsers');loadUsers()}catch(err){$('usMsg').textContent=err.message;open('ovUsers')}})}});
 // change log + restore (admin)
-const ACTION_TH={db_direct_change:'⚠️ แก้ฐานข้อมูลโดยตรง',tamper_detected:'⚠️ ตรวจพบบัญชีถูกแก้',tamper_approved:'ยืนยันบัญชี',admin_reset:'⚠️ รีเซ็ต admin ผ่าน Railway',reseal_all:'⚠️ ประทับตราใหม่ทั้งหมด',seal_init:'ประทับตราบัญชีครั้งแรก',guard_missing:'⚠️ ตัวตรวจจับถูกปิด',owner_set:'ตั้งเจ้าของระบบ',owner_transfer:'โอนความเป็นเจ้าของ',login:'เข้าสู่ระบบ',login_failed:'เข้าสู่ระบบไม่สำเร็จ',save:'บันทึกข้อมูล',password_changed:'เปลี่ยนรหัสผ่าน',user_created:'เพิ่มผู้ใช้',user_updated:'แก้ผู้ใช้',user_deleted:'ลบผู้ใช้',restore:'กู้คืนข้อมูล',login_attack:'⚠️ มีคนพยายามเดารหัสผ่าน',log_tamper:'⚠️ ประวัติถูกแก้/ลบ',logout:'ออกจากระบบ',view:'เปิดดูพอร์ต',import:'นำเข้า Excel',export_backup:'ส่งออกไฟล์',export_template:'ดาวน์โหลดเทมเพลต',report_fee:'ดูรายงานค่าธรรมเนียม',report_income:'ดูรายงานรายได้',report_realized:'ดูรายงานกำไรที่ขายแล้ว',export_activity:'ส่งออกรายงานการใช้งาน',price_auto:'ดึงราคาอัตโนมัติ',price_manual:'กดดึงราคา',scope_reset:'รีเซ็ตขอบเขต (อัปเกรด)'};
+const ACTION_TH={db_direct_change:'⚠️ แก้ฐานข้อมูลโดยตรง',tamper_detected:'⚠️ ตรวจพบบัญชีถูกแก้',tamper_approved:'ยืนยันบัญชี',admin_reset:'⚠️ รีเซ็ต admin ผ่าน Railway',reseal_all:'⚠️ ประทับตราใหม่ทั้งหมด',seal_init:'ประทับตราบัญชีครั้งแรก',guard_missing:'⚠️ ตัวตรวจจับถูกปิด',owner_set:'ตั้งเจ้าของระบบ',owner_transfer:'โอนความเป็นเจ้าของ',login:'เข้าสู่ระบบ',login_failed:'เข้าสู่ระบบไม่สำเร็จ',save:'บันทึกข้อมูล',password_changed:'เปลี่ยนรหัสผ่าน',user_created:'เพิ่มผู้ใช้',user_updated:'แก้ผู้ใช้',user_deleted:'ลบผู้ใช้',restore:'กู้คืนข้อมูล',login_attack:'⚠️ มีคนพยายามเดารหัสผ่าน',log_tamper:'⚠️ ประวัติถูกแก้/ลบ',logout:'ออกจากระบบ',view:'เปิดดูพอร์ต',import:'นำเข้า Excel',export_backup:'ส่งออกไฟล์',export_template:'ดาวน์โหลดเทมเพลต',report_fee:'ดูรายงานค่าธรรมเนียม',report_income:'ดูรายงานรายได้',report_realized:'ดูรายงานกำไรที่ขายแล้ว',export_activity:'ส่งออกรายงานการใช้งาน',price_auto:'ดึงราคาอัตโนมัติ',price_manual:'กดดึงราคา',scope_reset:'รีเซ็ตขอบเขต (อัปเกรด)',passkey_added:'⚠️ เพิ่มสแกนนิ้ว/Face ID',passkey_removed:'⚠️ ลบสแกนนิ้ว/Face ID',passkey_tamper:'⚠️ สแกนนิ้วที่ไม่ได้เพิ่มผ่านโปรแกรม'};
 $('acLog').onclick=async()=>{close();open('ovLog');$('lgList').innerHTML='<div class="empty">กำลังโหลด…</div>';$('hsList').innerHTML='';
   try{const [a,h]=await Promise.all([api('/api/audit?limit=300'),api('/api/history')]);
     $('lgList').innerHTML=a.log.length?`<table class="stack"><thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>รายละเอียด</th></tr></thead><tbody>${a.log.map(x=>`<tr${x.security&&/^(db_direct|tamper_det|admin_reset|reseal|guard)/.test(x.action)?' class="tamper"':''}><td class="sub" style="white-space:nowrap">${fmtT(x.at)}</td><td>${esc(x.username||'—')}</td><td>${ACTION_TH[x.action]||esc(x.action)}</td><td>${esc(x.detail||'')}${x.rev?` <span class="sub">(rev ${x.rev})</span>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีประวัติ</div>';
@@ -1507,6 +1577,6 @@ function syncSym(){const t=$('iType').value,d=symDefault(t,$('iName').value,$('i
 
 }
 </script>
-<div class="foot" id="verTxt">PortDee v1.6.0</div>
+<div class="foot" id="verTxt">PortDee v1.8.0</div>
 </body>
 </html>

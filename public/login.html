@@ -20,6 +20,7 @@ button{width:100%;font:inherit;font-weight:600;min-height:48px;border:1px solid 
 button[disabled]{opacity:.6;cursor:wait}
 .err{color:var(--dn);font-size:14px;min-height:22px;margin-top:10px}
 .lang{position:fixed;top:12px;right:12px;width:auto;min-height:36px;padding:0 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin:0;font-weight:500}
+.alt{background:var(--bg);color:var(--ink);border-color:var(--ink);margin-top:10px}.or{text-align:center;color:var(--mute);font-size:13px;margin:14px 0 4px}
 .bar{display:flex;height:8px;margin-bottom:18px}.bar span{height:100%}
 </style>
 </head>
@@ -31,22 +32,37 @@ button[disabled]{opacity:.6;cursor:wait}
   <label><span id="lu">ชื่อผู้ใช้</span><input id="u" name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
   <label><span id="lp">รหัสผ่าน</span><input id="p" name="password" type="password" autocomplete="current-password" required></label>
   <button id="b" type="submit">เข้าสู่ระบบ</button>
+  <div id="pkBox" hidden><div class="or" id="or">หรือ</div><button type="button" class="alt" id="pk">เข้าด้วยสแกนนิ้ว / Face ID</button></div>
   <div class="err" id="e" role="alert"></div>
 </form>
 <button type="button" class="lang" id="lang" aria-label="Language">EN</button>
+<script src="/vendor/webauthn.min.js"></script>
 <script>
 {
-const f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e');
+const f=document.getElementById('f'),b=document.getElementById('b'),e=document.getElementById('e'),pk=document.getElementById('pk');
 // language (the same setting as inside the program)
 const EN={'โปรแกรมจัดการพอร์ตการลงทุน · เข้าสู่ระบบเพื่อใช้งาน':'Investment portfolio manager · log in to continue','ชื่อผู้ใช้':'Username','รหัสผ่าน':'Password','เข้าสู่ระบบ':'Log in',
   'กำลังเข้าสู่ระบบ…':'Logging in…','เข้าสู่ระบบไม่สำเร็จ':'Login failed','เชื่อมต่อเซิร์ฟเวอร์ไม่ได้':"Can't connect to the server",'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง':'Wrong username or password',
-  'ลองเข้าสู่ระบบผิดหลายครั้ง กรุณารอ 15 นาที':'Too many failed logins. Please wait 15 minutes','บัญชีนี้ถูกแก้ไขนอกโปรแกรม ระบบล็อกไว้ กรุณาติดต่อเจ้าของระบบ':'This account was changed outside the program and is locked. Please contact the owner'};
+  'ลองเข้าสู่ระบบผิดหลายครั้ง กรุณารอ 15 นาที':'Too many failed logins. Please wait 15 minutes','บัญชีนี้ถูกแก้ไขนอกโปรแกรม ระบบล็อกไว้ กรุณาติดต่อเจ้าของระบบ':'This account was changed outside the program and is locked. Please contact the owner',
+  'หรือ':'or','เข้าด้วยสแกนนิ้ว / Face ID':'Log in with fingerprint / Face ID','รอสแกนนิ้ว / Face ID…':'Waiting for fingerprint / Face ID…','ยกเลิก หรือหมดเวลา ลองใหม่อีกครั้ง':'Cancelled or timed out. Please try again','ไม่พบสแกนนิ้วนี้ในระบบ ให้เข้าด้วยรหัสผ่านแล้วเพิ่มใหม่':'This fingerprint/Face ID is not registered. Log in with your password and add it again','ยืนยันตัวตนไม่สำเร็จ':'Verification failed','หมดเวลา กรุณาลองใหม่':'Timed out, please try again','บัญชีนี้ถูกปิดใช้งาน':'This account is disabled','สแกนนิ้วนี้ไม่ได้เพิ่มผ่านโปรแกรม ระบบไม่ให้เข้า':'This passkey was not added through the program and is refused'};
 let L='th';try{L=localStorage.getItem('pd-lang')==='en'?'en':'th'}catch(_){}
 const T=s=>L==='en'&&EN[s]||s;
 function paint(){document.documentElement.lang=L;document.getElementById('sub').textContent=T('โปรแกรมจัดการพอร์ตการลงทุน · เข้าสู่ระบบเพื่อใช้งาน');
   document.getElementById('lu').textContent=T('ชื่อผู้ใช้');document.getElementById('lp').textContent=T('รหัสผ่าน');if(!b.disabled)b.textContent=T('เข้าสู่ระบบ');
-  document.getElementById('lang').textContent=L==='en'?'ไทย':'EN';document.title=T('เข้าสู่ระบบ')+' · '+(document.getElementById('an').textContent||'PortDee')}
+  document.getElementById('lang').textContent=L==='en'?'ไทย':'EN';document.getElementById('or').textContent=T('หรือ');if(!pk.disabled)pk.textContent=T('เข้าด้วยสแกนนิ้ว / Face ID');document.title=T('เข้าสู่ระบบ')+' · '+(document.getElementById('an').textContent||'PortDee')}
 document.getElementById('lang').onclick=()=>{L=L==='en'?'th':'en';try{localStorage.setItem('pd-lang',L)}catch(_){}paint()};paint();
+// fingerprint / Face ID
+if(window.PublicKeyCredential&&window.SimpleWebAuthnBrowser){document.getElementById('pkBox').hidden=false;
+  let used=false;try{used=localStorage.getItem('pd-pk')==='1'}catch(_){}
+  if(used){f.insertBefore(document.getElementById('pkBox'),f.querySelector('label'));document.getElementById('pkBox').style.cssText='display:flex;flex-direction:column-reverse;margin-bottom:4px';pk.classList.remove('alt')}
+  pk.onclick=async()=>{e.textContent='';pk.disabled=true;pk.textContent=T('รอสแกนนิ้ว / Face ID…');
+    try{const o=await fetch('/api/passkey/options',{method:'POST',credentials:'same-origin'}).then(r=>r.json());
+      const as=await SimpleWebAuthnBrowser.startAuthentication({optionsJSON:o});
+      const r=await fetch('/api/passkey/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({response:as})});
+      const j=await r.json().catch(()=>({}));if(r.ok){try{localStorage.setItem('pd-pk','1');sessionStorage.removeItem('pdPx')}catch(_){}location.href='/';return}
+      e.textContent=T(j.error||'ยืนยันตัวตนไม่สำเร็จ')}
+    catch(err){e.textContent=err&&err.name==='NotAllowedError'?T('ยกเลิก หรือหมดเวลา ลองใหม่อีกครั้ง'):T('ยืนยันตัวตนไม่สำเร็จ')}
+    pk.disabled=false;pk.textContent=T('เข้าด้วยสแกนนิ้ว / Face ID')}}
 fetch('/api/me',{credentials:'same-origin'}).then(r=>{if(r.ok)location.href='/'}).catch(()=>{});
 fetch('/api/app').then(r=>r.json()).then(j=>{if(j.app){document.getElementById('an').textContent=j.app;document.title=T('เข้าสู่ระบบ')+' · '+j.app}}).catch(()=>{});
 f.addEventListener('submit',async ev=>{ev.preventDefault();e.textContent='';b.disabled=true;b.textContent=T('กำลังเข้าสู่ระบบ…');

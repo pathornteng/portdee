@@ -22,6 +22,7 @@ const rateLimit = require('express-rate-limit');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Pool } = require('pg');
+const WA = require('@simplewebauthn/server');
 const { AsyncLocalStorage } = require('async_hooks');
 const { migrate: runMigrations } = require('./db/migrate');
 const SC = require('./lib/scope');
@@ -130,6 +131,25 @@ async function installGuard() {
     END $fn$ LANGUAGE plpgsql;
     DROP TRIGGER IF EXISTS portdee_audit_guard ON audit_log;
     CREATE TRIGGER portdee_audit_guard BEFORE UPDATE OR DELETE ON audit_log FOR EACH ROW EXECUTE FUNCTION portdee_audit_guard();
+  `);
+  if ((await pool.query("SELECT to_regclass('passkeys') AS t")).rows[0].t) await pool.query(`
+    CREATE OR REPLACE FUNCTION portdee_passkeys_guard() RETURNS trigger AS $fn$
+    BEGIN
+      IF coalesce(current_setting('portdee.via_app', true), '') = '1' THEN RETURN COALESCE(NEW, OLD); END IF;
+      IF TG_OP = 'DELETE' THEN
+        INSERT INTO audit_log (action, detail, security) VALUES ('db_direct_change', 'ลบสแกนนิ้ว/Face ID ของผู้ใช้ id ' || OLD.user_id || ' โดยตรงในฐานข้อมูล', true);
+        RETURN OLD;
+      ELSIF TG_OP = 'INSERT' THEN
+        INSERT INTO audit_log (action, detail, security) VALUES ('db_direct_change', 'เพิ่มสแกนนิ้ว/Face ID ให้ผู้ใช้ id ' || NEW.user_id || ' โดยตรงในฐานข้อมูล', true);
+        RETURN NEW;
+      END IF;
+      IF NEW.public_key IS DISTINCT FROM OLD.public_key OR NEW.user_id IS DISTINCT FROM OLD.user_id OR NEW.seal IS DISTINCT FROM OLD.seal THEN
+        INSERT INTO audit_log (action, detail, security) VALUES ('db_direct_change', 'แก้สแกนนิ้ว/Face ID ของผู้ใช้ id ' || NEW.user_id || ' โดยตรงในฐานข้อมูล', true);
+      END IF;
+      RETURN NEW;
+    END $fn$ LANGUAGE plpgsql;
+    DROP TRIGGER IF EXISTS portdee_passkeys_guard ON passkeys;
+    CREATE TRIGGER portdee_passkeys_guard AFTER INSERT OR UPDATE OR DELETE ON passkeys FOR EACH ROW EXECUTE FUNCTION portdee_passkeys_guard();
   `);
 }
 
@@ -276,7 +296,7 @@ const ipOf = req => String(req.ip || req.socket.remoteAddress || '').replace(/^:
 // (advisory lock), and the table refuses UPDATE/DELETE except from the app (see migration 006).
 const logHash = (prevHash, r) => hmac('log|' + [prevHash || '', r.id, r.at, r.user_id ?? '', r.username ?? '', r.action, r.detail ?? '', r.rev ?? '', r.security ? 1 : 0, r.ip ?? '', r.device ?? ''].join('|'));
 const ACTION_SHORT = { tamper_detected: 'บัญชีถูกแก้นอกโปรแกรม', db_direct_change: 'แก้ฐานข้อมูลโดยตรง', admin_reset: 'รีเซ็ต admin', reseal_all: 'ประทับตราใหม่ทั้งหมด',
-  guard_missing: 'ตัวตรวจจับถูกปิด', login_attack: 'มีคนพยายามเดารหัสผ่าน', log_tamper: 'ประวัติการใช้งานถูกแก้/ลบ', owner_transfer: 'โอนความเป็นเจ้าของ',
+  guard_missing: 'ตัวตรวจจับถูกปิด', passkey_added: 'เพิ่มสแกนนิ้ว/Face ID', passkey_removed: 'ลบสแกนนิ้ว/Face ID', passkey_tamper: 'สแกนนิ้วที่ไม่ได้เพิ่มผ่านโปรแกรม', login_attack: 'มีคนพยายามเดารหัสผ่าน', log_tamper: 'ประวัติการใช้งานถูกแก้/ลบ', owner_transfer: 'โอนความเป็นเจ้าของ',
   user_created: 'เพิ่มผู้ใช้', user_updated: 'แก้ผู้ใช้', user_deleted: 'ลบผู้ใช้', password_changed: 'เปลี่ยนรหัสผ่าน', tamper_approved: 'ยืนยันบัญชี', scope_reset: 'แปลงสิทธิ์ตอนอัปเกรด', seal_init: 'ประทับตราบัญชีครั้งแรก', owner_set: 'ตั้งเจ้าของระบบ' };
 async function audit(user, action, detail, rev, security = false) {
   const ctx = reqCtx.getStore() || {};
@@ -407,6 +427,101 @@ app.post('/api/login', wrap(async (req, res) => {
   await audit(u, 'login');
   res.json({ user: pub(u) });
 }));
+
+// ---- passkeys: log in with fingerprint / Face ID (WebAuthn) ----
+// The browser keeps the private key behind the device's fingerprint or face check; the server only
+// stores the public key. Adding a passkey needs the account password and sends a security alert.
+const pkSeal = r => hmac('pk1|' + r.id + '|' + r.user_id + '|' + Buffer.from(r.public_key).toString('base64'));
+const challenges = new Map(); // key -> { c, exp }
+setInterval(() => { const now = Date.now(); for (const [k, v] of challenges) if (v.exp < now) challenges.delete(k); }, 60e3).unref();
+const putChal = (k, c) => challenges.set(k, { c, exp: Date.now() + 5 * 60e3 });
+const takeChal = k => { const v = challenges.get(k); challenges.delete(k); return v && v.exp > Date.now() ? v.c : null; };
+const rpOf = req => {
+  const origin = process.env.APP_ORIGIN || `${req.protocol}://${req.get('host')}`;
+  return { origin, rpID: process.env.RP_ID || new URL(origin).hostname };
+};
+app.get('/api/passkeys', need(), wrap(async (req, res) => {
+  const { rows } = await pool.query('SELECT id, name, created_at, last_used_at FROM passkeys WHERE user_id=$1 ORDER BY created_at', [req.user.id]);
+  res.json({ passkeys: rows.map(r => ({ id: r.id, name: r.name, createdAt: r.created_at, lastUsedAt: r.last_used_at })) });
+}));
+app.post('/api/passkeys/options', need(), wrap(async (req, res) => {
+  if (!await bcrypt.compare(String((req.body || {}).password || ''), req.user.password_hash)) return res.status(400).json({ error: 'รหัสผ่านไม่ถูกต้อง' });
+  const { rpID } = rpOf(req);
+  const have = (await pool.query('SELECT id, transports FROM passkeys WHERE user_id=$1', [req.user.id])).rows;
+  const opts = await WA.generateRegistrationOptions({
+    rpName: APP_NAME, rpID, userName: req.user.username, userDisplayName: req.user.display_name || req.user.username,
+    userID: new TextEncoder().encode('portdee-user-' + req.user.id), attestationType: 'none',
+    excludeCredentials: have.map(r => ({ id: r.id, transports: r.transports || undefined })),
+    authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
+  });
+  putChal('reg:' + req.user.id, opts.challenge);
+  res.json(opts);
+}));
+app.post('/api/passkeys', need(), wrap(async (req, res) => {
+  const expectedChallenge = takeChal('reg:' + req.user.id);
+  if (!expectedChallenge) return res.status(400).json({ error: 'หมดเวลา กรุณาลองใหม่' });
+  const { origin, rpID } = rpOf(req);
+  let v;
+  try { v = await WA.verifyRegistrationResponse({ response: (req.body || {}).response, expectedChallenge, expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: true }); }
+  catch (e) { return res.status(400).json({ error: 'เพิ่มไม่สำเร็จ: ' + e.message }); }
+  if (!v.verified) return res.status(400).json({ error: 'เพิ่มไม่สำเร็จ' });
+  const cr = v.registrationInfo.credential;
+  const ctx = reqCtx.getStore() || {};
+  const row = { id: cr.id, user_id: req.user.id, public_key: Buffer.from(cr.publicKey) };
+  const name = String((req.body || {}).name || '').trim().slice(0, 60) || ctx.device || 'อุปกรณ์';
+  await tx(c => c.query('INSERT INTO passkeys (id, user_id, public_key, counter, transports, name, seal) VALUES ($1,$2,$3,$4,$5,$6,$7)',
+    [row.id, row.user_id, row.public_key, cr.counter || 0, cr.transports || [], name, pkSeal(row)]));
+  await audit(req.user, 'passkey_added', name, null, true);
+  res.json({ ok: true });
+}));
+app.delete('/api/passkeys/:id', need(), wrap(async (req, res) => {
+  const { rows } = await tx(c => c.query('DELETE FROM passkeys WHERE id=$1 AND user_id=$2 RETURNING name', [req.params.id, req.user.id]));
+  if (!rows.length) return res.status(404).json({ error: 'ไม่พบรายการนี้' });
+  await audit(req.user, 'passkey_removed', rows[0].name, null, true);
+  res.json({ ok: true });
+}));
+const PKC = 'pd_pkc';
+app.post('/api/passkey/options', wrap(async (req, res) => {
+  const { rpID } = rpOf(req);
+  const opts = await WA.generateAuthenticationOptions({ rpID, userVerification: 'required' });
+  const k = crypto.randomBytes(12).toString('base64url');
+  putChal('auth:' + k, opts.challenge);
+  res.cookie(PKC, k, { httpOnly: true, sameSite: 'strict', secure: PROD, maxAge: 5 * 60e3, path: '/api/passkey' });
+  res.json(opts);
+}));
+app.post('/api/passkey/login', wrap(async (req, res) => {
+  const ip = ipOf(req), key = 'pk:' + ip;
+  if (recent(key).length >= 20) return res.status(429).json({ error: 'ลองเข้าสู่ระบบผิดหลายครั้ง กรุณารอ 15 นาที' });
+  const expectedChallenge = takeChal('auth:' + (req.cookies[PKC] || ''));
+  res.clearCookie(PKC, { path: '/api/passkey' });
+  if (!expectedChallenge) return res.status(400).json({ error: 'หมดเวลา กรุณาลองใหม่' });
+  const response = (req.body || {}).response || {};
+  const pk = (await pool.query('SELECT * FROM passkeys WHERE id=$1', [String(response.id || '')])).rows[0];
+  if (!pk) { fail(key); return res.status(401).json({ error: 'ไม่พบสแกนนิ้วนี้ในระบบ ให้เข้าด้วยรหัสผ่านแล้วเพิ่มใหม่' }); }
+  if (!eq(pk.seal, pkSeal(pk))) {
+    fail(key);
+    await audit(null, 'passkey_tamper', `มีคนพยายามเข้าด้วยสแกนนิ้วที่ไม่ได้เพิ่มผ่านโปรแกรม (ผู้ใช้ id ${pk.user_id}) ระบบไม่ให้เข้า`, null, true);
+    return res.status(403).json({ error: 'สแกนนิ้วนี้ไม่ได้เพิ่มผ่านโปรแกรม ระบบไม่ให้เข้า' });
+  }
+  const u = (await pool.query('SELECT * FROM users WHERE id=$1', [pk.user_id])).rows[0];
+  if (!u || u.disabled) { fail(key); return res.status(401).json({ error: 'บัญชีนี้ถูกปิดใช้งาน' }); }
+  if (!sealOk(u)) { await flagTamper(u); return res.status(403).json({ error: 'บัญชีนี้ถูกแก้ไขนอกโปรแกรม ระบบล็อกไว้ กรุณาติดต่อเจ้าของระบบ' }); }
+  const { origin, rpID } = rpOf(req);
+  let v;
+  try {
+    v = await WA.verifyAuthenticationResponse({ response, expectedChallenge, expectedOrigin: origin, expectedRPID: rpID, requireUserVerification: true,
+      credential: { id: pk.id, publicKey: new Uint8Array(pk.public_key), counter: Number(pk.counter), transports: pk.transports || undefined } });
+  } catch (e) { v = null; }
+  if (!v || !v.verified) { fail(key); await audit(u, 'login_failed', u.username + ' (สแกนนิ้วไม่ผ่าน)'); return res.status(401).json({ error: 'ยืนยันตัวตนไม่สำเร็จ' }); }
+  tries.delete(key);
+  await tx(c => c.query('UPDATE passkeys SET counter=$1, last_used_at=now() WHERE id=$2', [v.authenticationInfo.newCounter, pk.id]));
+  await pool.query('UPDATE users SET last_login_at=now(), last_seen_at=now() WHERE id=$1', [u.id]);
+  setSession(res, u);
+  rememberDevice(req, res, u);
+  await audit(u, 'login', 'สแกนนิ้ว/Face ID · ' + pk.name);
+  res.json({ user: pub(u) });
+}));
+app.get('/vendor/webauthn.min.js', (req, res) => res.sendFile(path.join(__dirname, 'node_modules/@simplewebauthn/browser/dist/bundle/index.umd.min.js'), { maxAge: '30d' }));
 app.get('/api/app', (req, res) => res.json({ app: APP_NAME, version: VERSION }));
 app.post('/api/logout', wrap(async (req, res) => {
   const u = await currentUser(req);
