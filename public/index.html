@@ -254,7 +254,7 @@ pre,.scroll{overflow-x:auto}
     <label>รายการ<select id="tS"></select></label>
     <label><span id="lTQ">จำนวน</span><input id="tQ" type="number" step="any" min="0" required><span class="sub" id="tG"></span></label>
     <label id="tAL"><span id="lTA">จำนวนเงิน</span><input id="tA" type="number" step="any" min="0" placeholder="ก่อนค่าธรรมเนียม"></label>
-    <label><span id="lTP">ราคาต่อหน่วย</span><input id="tP" type="number" step="any" min="0" required></label>
+    <label><span id="lTP">ราคาต่อหน่วย</span><input id="tP" type="number" step="any" min="0"></label>
     <label id="tTxL" hidden><span>ภาษีหัก ณ ที่จ่าย (<span id="tTxC">THB</span>)</span><input id="tTx" type="number" step="any" min="0" placeholder="0"><span class="sub">คิดจากจำนวนเงิน <button type="button" class="lnk" data-taxp="10">10%</button> · <button type="button" class="lnk" data-taxp="15">15%</button></span></label>
     <div class="fl"><span>ค่าธรรมเนียมรวม <button type="button" class="lnk" id="tFX">แยกรายละเอียด</button></span><span class="fee"><input id="tF" type="number" step="any" min="0" placeholder="0" aria-label="ค่าธรรมเนียมรวม"><select id="tFu" aria-label="หน่วยค่าธรรมเนียม"><option value="a" id="tFa">บาท</option><option value="p">%</option></select></span></div>
     <div class="fdet" id="tFD" hidden><label>คอมมิชชั่น<input id="tFC" type="number" step="any" min="0" placeholder="0"></label><label>VAT <button type="button" class="lnk" id="tVat">7% ของคอม</button><input id="tFV" type="number" step="any" min="0" placeholder="0"></label><label>SEC Fee / ค่าธรรมเนียมอื่น<input id="tFS" type="number" step="any" min="0" placeholder="0"></label><span class="sub">กรอกแยกแล้ว ช่องรวมจะคำนวณให้เอง · เว้นว่างทั้งหมด = กรอกช่องรวมเอง</span></div>
@@ -388,6 +388,7 @@ pre,.scroll{overflow-x:auto}
   </form>
   <p class="note" id="cashMsg"></p>
   <h3 style="margin:18px 0 8px;font-size:17px">ความเคลื่อนไหวของเงินสด</h3>
+  <div class="tools" id="cashF" style="margin:0 0 8px;gap:8px;flex-wrap:wrap;align-items:center"><span class="lab">ช่วงเวลา</span><button type="button" class="chip" data-cr="m">เดือนนี้</button><button type="button" class="chip" data-cr="y">ปีนี้</button><button type="button" class="chip" data-cr="">ทั้งหมด</button><label class="sub" style="display:inline-flex;gap:6px;align-items:center">ตั้งแต่ <input type="date" id="cF" style="width:auto"></label><label class="sub" style="display:inline-flex;gap:6px;align-items:center">ถึง <input type="date" id="cT" style="width:auto"></label></div>
   <div class="scroll" id="cashLed" style="max-height:45vh;overflow:auto"></div>
   <div class="act"><button type="button" data-close>ปิด</button></div>
 </div></div>
@@ -524,7 +525,7 @@ const LOC=()=>LANG==='en'?'en-GB':'th-TH';
 {const N={'ทุกโบรก':'All brokers'};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
 {const N={"ตามโบรก": "Broker default", "แถว └": "Rows └", "ตั้งข้อยกเว้นรายประเภทในโบรกนั้น เช่น Dime ใช้ FIFO แต่ทองใช้ต้นทุนเฉลี่ย": "set an exception per asset type at that broker, e.g. Dime uses FIFO but gold uses average cost", "ผลตอบแทนรวมต่อปี": "Total annual return", "ยังไม่มีมูลค่าพอร์ตตอนต้นปี": "No portfolio value at the start of this year yet", "เทียบมูลค่าพอร์ตตอนต้นปีกับปลายปี หักเงินฝาก/ถอนระหว่างปี": "Start-of-year vs end-of-year value, net of deposits/withdrawals", "เริ่มคำนวณได้ตั้งแต่ปีถัดจากปีที่เริ่มเก็บมูลค่าพอร์ต": "is available from the year after portfolio values start being kept", "เริ่มเก็บ": "since", "ระบบเก็บมูลค่าพอร์ตอัตโนมัติทุกครั้งที่บันทึก และทุกวันในเดือนธันวาคมที่เปิดโปรแกรม": "the value is kept automatically on every save and each day you open the app in December"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
 {const N={"กำไร/ขาดทุน": "Profit/loss", "เทียบทุนเฉลี่ย": "vs avg. cost", "ปิดไม้": "Closed lots", "ซื้อ": "Buy", "ขาย": "Sell", "ขายแล้ว + รายได้": "Realized + income", "ไม้ที่ยังถือ": "Open lots", "ซื้อเมื่อ": "Bought", "ราคาซื้อ": "Buy price", "ทุน/หน่วย": "Cost/unit", "ถือมา": "Held", "วัน": "days", "กำไรของแต่ละไม้หักค่าธรรมเนียมตอนซื้อแล้ว": "Each lot's profit is after its buying fee", "ขายครั้งต่อไปจะปิดไม้บนสุด": "the next sale closes the top lot", "ซื้อก่อนขายก่อน": "first in, first out"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
-{const N={"รายวัน":"Daily","รายการล่าสุด":"Latest entry","ยอดสุทธิ":"Net amount"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
+{const N={"ภาษีหัก ณ ที่จ่ายต้องน้อยกว่าจำนวนเงิน":"Withholding tax must be less than the amount","เดือนนี้":"This month","ปีนี้":"This year","ตั้งแต่":"From","ถึง":"To","สุทธิ":"Net","ใส่ราคาต่อหน่วย หรือจำนวนเงิน":"Enter a price per unit or an amount","รายวัน":"Daily","รายการล่าสุด":"Latest entry","ยอดสุทธิ":"Net amount"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
 {const N={"ภาษีหัก ณ ที่จ่ายต้องน้อยกว่าจำนวนเงินก่อนหักภาษี":"Withholding tax must be less than the amount before tax","ภาษีหัก ณ ที่จ่าย":"Withholding tax","จำนวนเงินก่อนหักภาษี":"Amount before tax","ก่อนหักภาษี":"Before tax","จำนวนเงินสุทธิ":"Net amount","สุทธิหลังหักภาษี":"Net after tax","คิดจากจำนวนเงิน":"of amount","ภาษี":"Tax"};for(const k in N)if(I18N_EN[k]===undefined)I18N_EN[k]=N[k]}
 const I18N_RE=/[฀-๿]+(?:[ ]+[฀-๿]+)*/g,I18N_KEYS=Object.keys(I18N_EN).sort((a,b)=>b.length-a.length),I18N_C=new Map();
 function trRun(r){if(I18N_EN[r]!==undefined)return I18N_EN[r];if(I18N_C.has(r))return I18N_C.get(r);
@@ -813,7 +814,7 @@ function describe(a,b){const out=[];const am=new Map(((a&&a.items)||[]).map(h=>[
 function saveToast(ok,desc,extra){if(ok&&!desc.length)return;const d=desc.length?desc.slice(0,3).join(' · ')+(desc.length>3?' และอีก '+(desc.length-3)+' อย่าง':''):'ข้อมูล';
   if(ok&&undo&&$('toast').classList.contains('on')&&!$('toastT').textContent.includes('✓')){$('toastT').textContent+=' · บันทึกแล้ว ✓';return}
   toast(ok?'✓ บันทึกสำเร็จ: '+d:'✗ บันทึกไม่สำเร็จ: '+d+(extra?' ('+extra+')':''),null,ok?'ok':'bad')}
-let REV=0,saving=null,RO=false,pendingRemote=null,ME=null;const APPV='1.10.0';
+let REV=0,saving=null,RO=false,pendingRemote=null,ME=null;const APPV='1.11.0';
 const hm=()=>new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
 const ROLE_TH={admin:'ผู้ดูแล (admin)',creator:'ผู้แก้ไข (creator)',viewer:'ผู้ดู (viewer)'};
 const CAN_EDIT=()=>!!ME&&ME.role!=='viewer'&&!!ME.scope&&(ME.scope.fullEdit||ME.scope.rules.some(r=>r.l==='edit'));
@@ -937,7 +938,8 @@ function paSync(src){const qq=+$('tQ').value,a=+$('tA').value,p=+$('tP').value;i
   if(INC[$('tS').value]){$('tCalc').textContent='';return}
   if(qq>0){if(paLast==='a'&&a>0&&src!=='p')$('tP').value=+(a/qq).toFixed(8);else if(p>0&&src!=='a')$('tA').value=Math.round(qq*p*100)/100}
   txCalc()}
-function txPrice(){const qq=+$('tQ').value,a=+$('tA').value;return paLast==='a'&&a>0&&qq>0?a/qq:+$('tP').value}
+function txPrice(){const qq=+$('tQ').value,a=+$('tA').value;return (paLast==='a'||!(+$('tP').value>0))&&a>0&&qq>0?a/qq:+$('tP').value}
+['tA','tQ'].forEach(i=>$(i).addEventListener('change',()=>{const qq=+$('tQ').value,a=+$('tA').value;if(!INC[$('tS').value]&&qq>0&&a>0&&!(+$('tP').value>0)){$('tP').value=+(a/qq).toFixed(8);txCalc()}}));
 function txCalc(){const h=S.items.find(x=>x.id===txId),qq=+$('tQ').value,pp=txPrice();if(!h||!(qq>0)||!(pp>0)||INC[$('tS').value]){$('tCalc').textContent='';return}
   const f=feeVal('t',qq,pp).fee||0,sell=$('tS').value==='sell',net=sell?qq*pp-f:qq*pp+f;
   $('tCalc').textContent=(sell?'ได้รับสุทธิ ':'จ่ายสุทธิ ')+nfm(net)+' '+h.cur+(f?(sell?' · ราคาขายหลังหักค่าธรรมเนียม ':' · ทุนต่อหน่วยรวมค่าธรรมเนียม ')+nf4(net/qq)+' '+h.cur:'')}
@@ -953,6 +955,7 @@ $('fTx').onsubmit=e=>{e.preventDefault();const h=S.items.find(x=>x.id===txId);if
     if(h.type==='gsb'&&side==='prize'&&note&&salakOf(h)&&salakHit(h,note)===false){const oth=S.items.filter(x=>x!==h&&x.type==='gsb'&&salakHit(x,note));$('txMsg').textContent+=' · ⚠️ เลข '+note+' ไม่อยู่ในเลขฉลากของรายการนี้'+(oth.length?' (ตรงกับ '+oth.map(x=>x.name+' · '+brk(x)).join(', ')+')':'')}
     commit();return}
   if(!(qq>0)){$('txMsg').textContent='ใส่จำนวนให้มากกว่า 0';return}
+  if(!(pp>0)){$('txMsg').textContent='ใส่ราคาต่อหน่วย หรือจำนวนเงิน';return}
   const rest={...h,txns:h.txns.filter(t=>t.id!==txEdit)},have=calc(rest).q;
   if(side==='sell'&&qq>have+1e-9){$('txMsg').textContent='ขายได้ไม่เกินจำนวนคงเหลือ ('+nf(have,4)+')';return}
   const fv=feeVal('t',qq,pp);const nt={...T($('tD').value,side,qq,pp,fv.fee),fc:fv.fc,fv:fv.fv,fs:fv.fs,note,nums:h.type==='gsb'&&side==='buy'&&$('tNums').value.trim()?$('tNums').value.trim():undefined};
@@ -968,7 +971,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-et]');if(!
 ['bNums','bQ'].forEach(i=>$(i).addEventListener('input',()=>numsC('b')));['tNums','tQ'].forEach(i=>$(i).addEventListener('input',()=>numsC('t')));
 
 // cash dialog
-let cbk='';
+let cbk='',cF='',cT='',cS={k:'d',d:-1};
 function renderYr(){const bs=bf.size?CB.filter(b=>bf.has(b.acc)):CB,its=bf.size?S.items.filter(h=>bf.has(brk(h))):S.items;
   $('yrScope').textContent=bf.size?'เฉพาะ '+[...bf].join(', '):'ทั้งพอร์ต';
   const accs=[...new Set([...its.map(brk),...bs.map(b=>b.acc)])].sort();
@@ -1005,9 +1008,18 @@ function renderCash(){const bs=CB.filter(b=>!cbk||b.acc===cbk),accs=[...new Set(
       ${thb?`<span class="ss"><span>≈ เงินสด ${nf(cash*rate(cur),0)} บาท · คงเหลือในพอร์ต ${nf(hold*rate(cur),0)} บาท · เงินลงทุน ${nf(inv*rate(cur),0)} บาท</span></span>`:''}</div>`};
   const tC=bs.reduce((a,b)=>a+b.cash*rate(b.cur),0),tH=bs.reduce((a,b)=>a+hv(b)*rate(b.cur),0),tI=bs.reduce((a,b)=>a+b.contrib*rate(b.cur),0);
   $('cashBal').innerHTML=bs.length?card(cbk?'รวม '+cbk:'รวมทั้งพอร์ต','THB',tC,tH,tI,false,true)+bs.map(b=>card(b.acc,b.cur,b.cash,hv(b),b.contrib,b.cur!=='THB')).join('')+'<div class="sub" style="grid-column:1/-1">กำไร = เงินสด + คงเหลือในพอร์ต − เงินลงทุนสุทธิ · แสดงเฉพาะในการ์ดรวม เพราะเงินที่แลกข้ามสกุลทำให้กำไรรายสกุลไม่ตรงความจริง</div>':'<div class="empty">ยังไม่มีเงินสด</div>';
-  const led=bs.flatMap(b=>b.led.map(l=>({...l,acc:b.acc,cur:b.cur}))).sort((a,b)=>b.d.localeCompare(a.d));
+  const led=bs.flatMap(b=>b.led.map((l,i)=>({...l,acc:b.acc,cur:b.cur,i}))).filter(l=>(!cF||(l.d&&l.d>=cF))&&(!cT||(l.d&&l.d<=cT)));
+  {const SK={d:l=>l.d||'',acc:l=>l.acc+' '+l.cur,label:l=>l.label,in:l=>l.in||0,out:l=>l.out||0,bal:l=>l.bal||0},f=SK[cS.k]||SK.d;
+    led.sort((a,b)=>{const x=f(a),y=f(b),r=typeof x==='string'?x.localeCompare(y,'th'):x-y;return (r||(a.d||'').localeCompare(b.d||'')||a.i-b.i)*cS.d})}
+  {const t=today(),m0=t.slice(0,8)+'01',y0=t.slice(0,4)+'-01-01',on=v=>v==='m'?cF===m0&&!cT:v==='y'?cF===y0&&!cT:!cF&&!cT;document.querySelectorAll('[data-cr]').forEach(b=>b.setAttribute('aria-pressed',on(b.dataset.cr)));if($('cF').value!==cF)$('cF').value=cF;if($('cT').value!==cT)$('cT').value=cT}
   const dd=d=>d?new Date(d).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'2-digit'}):'ไม่ระบุ';
-  $('cashLed').innerHTML=led.length?`<table class="stack"><thead><tr><th>วันที่</th><th>โบรกเกอร์</th><th>รายการ</th><th class="n">เข้า</th><th class="n">ออก</th><th class="n">คงเหลือ</th><th></th></tr></thead><tbody>${led.map(l=>`<tr><td>${dd(l.d)}</td><td>${esc(l.acc)} <span class="sub">${l.cur}</span></td><td>${l.auto?'<span class="sub">'+esc(l.label)+'</span>':esc(l.label)}${l.c&&l.c.note?`<div class="sub">${esc(l.c.note)}</div>`:''}</td><td class="n up">${l.in?'+'+nfm(l.in):''}</td><td class="n dn">${l.out?'−'+nfm(l.out):''}</td><td class="n">${nfm(l.bal)}</td><td>${l.c?`<div class="acts"><button class="chip" data-cdel="${l.c.id}">ลบ</button></div>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">ยังไม่มีความเคลื่อนไหว</div>'}
+  const th=(k,l,c)=>`<th class="${c||''}" aria-sort="${cS.k===k?(cS.d>0?'ascending':'descending'):'none'}"><button type="button" class="sb" data-cs="${k}">${l}<span class="ar">${cS.k===k?(cS.d>0?'▲':'▼'):'↕'}</span></button></th>`;
+  const curs=[...new Set(led.map(l=>l.cur))].sort(),foot=curs.map((c,j)=>{const xs=led.filter(l=>l.cur===c),I=xs.reduce((a,l)=>a+(l.in||0),0),O=xs.reduce((a,l)=>a+(l.out||0),0),Nn=I-O;
+    return`<tr class="tot"><td colspan="3"><b>${j?'':'รวม '+led.length+' รายการ · '}${c}</b>${j?'':(cF||cT?`<div class="sub">${cF?dd(cF):'…'} – ${cT?dd(cT):'วันนี้'}</div>`:'')}</td><td class="n up"><b>${I?'+'+nfm(I):''}</b></td><td class="n dn"><b>${O?'−'+nfm(O):''}</b></td><td class="n ${cls(Nn)}"><b>${Nn<0?'−':'+'}${nfm(Math.abs(Nn))}</b><div class="sub">สุทธิ</div></td><td></td></tr>`}).join('');
+  $('cashLed').innerHTML=led.length?`<table class="stack"><thead><tr>${th('d','วันที่')}${th('acc','โบรกเกอร์')}${th('label','รายการ')}${th('in','เข้า','n')}${th('out','ออก','n')}${th('bal','คงเหลือ','n')}<th></th></tr></thead><tbody>${led.map(l=>`<tr><td>${dd(l.d)}</td><td>${esc(l.acc)} <span class="sub">${l.cur}</span></td><td>${l.auto?'<span class="sub">'+esc(l.label)+'</span>':esc(l.label)}${l.c&&l.c.note?`<div class="sub">${esc(l.c.note)}</div>`:''}</td><td class="n up">${l.in?'+'+nfm(l.in):''}</td><td class="n dn">${l.out?'−'+nfm(l.out):''}</td><td class="n">${nfm(l.bal)}</td><td>${l.c?`<div class="acts"><button class="chip" data-cdel="${l.c.id}">ลบ</button></div>`:''}</td></tr>`).join('')}</tbody><tfoot>${foot}</tfoot></table>`:'<div class="empty">'+(cF||cT?'ไม่มีรายการในช่วงนี้':'ยังไม่มีความเคลื่อนไหว')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cr]');if(b){const t=today();cF=b.dataset.cr==='m'?t.slice(0,8)+'01':b.dataset.cr==='y'?t.slice(0,4)+'-01-01':'';cT='';renderCash();return}
+  const x=e.target.closest('[data-cs]');if(x){const k=x.dataset.cs;cS=cS.k===k?{k,d:-cS.d}:{k,d:k==='acc'||k==='label'?1:-1};renderCash()}});
+$('cF').addEventListener('change',()=>{cF=$('cF').value;renderCash()});$('cT').addEventListener('change',()=>{cT=$('cT').value;renderCash()});
 function openCash(acc){cbk=acc||(bf.size===1?[...bf][0]:'');$('cD').value=today();$('cK').value='dep';$('cA').value=cbk&&cbk!==NOBRK?cbk:'';$('cM').value='';$('cN').value='';$('cashMsg').textContent='';syncCK();render();renderCash();open('ovCash')}
 function syncCK(){const x=$('cK').value==='xch',to=$('cC').value==='USD'?'THB':'USD';$('cAL').textContent=$('cK').value==='set'?'ยอดเงินสดที่มีจริง':x?'จำนวนที่แลกออก ('+$('cC').value+')':'จำนวนเงิน';$('cCL').textContent=x?'แลกจากสกุล':'สกุลเงิน';$('cM2L').hidden=!x;$('cM2').required=x;$('cA2L').textContent='ได้รับ ('+to+')';syncXR()}
 function syncXR(){const a=+$('cM').value,b=+$('cM2').value;$('cXR').textContent=$('cK').value==='xch'&&a>0&&b>0?'อัตรา '+nf4($('cC').value==='THB'?a/b:b/a)+' บาท/USD':''}
@@ -1231,7 +1243,9 @@ $('xExp').onclick=()=>{if(typeof XLSX==='undefined')return xmsg('โหลดต
 let EXJ=null;
 function loadExcelJS(){if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(EXJ)return EXJ;
   EXJ=new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='/vendor/exceljs.min.js';sc.onload=()=>window.ExcelJS?res(window.ExcelJS):rej(new Error('ExcelJS'));sc.onerror=()=>{EXJ=null;rej(new Error('load'))};document.head.appendChild(sc)});return EXJ}
-const TPL=['โบรกเกอร์','วันที่','ประเภท','รายการ','ชื่อย่อ','จำนวนเงิน THB','จำนวนเงิน USD','ราคา/หน่วย','จำนวนหน่วย','ค่าธรรมเนียม','ราคาเฉลี่ยต่อหน่วย','ดอกเบี้ย/ปันผล %ต่อปี','หมายเหตุ','คอมมิชชั่น','VAT','SEC Fee','เลขฉลาก','รหัสรายการ'];
+const TPL=['โบรกเกอร์','วันที่','ประเภท','รายการ','ชื่อย่อ','จำนวนเงิน THB','จำนวนเงิน USD','ราคา/หน่วย','จำนวนหน่วย','คอมมิชชั่น','VAT','SEC Fee','ค่าธรรมเนียม','ภาษีหัก ณ ที่จ่าย','ราคาเฉลี่ยต่อหน่วย','หมายเหตุ','ดอกเบี้ย/ปันผล %ต่อปี','เลขฉลาก','รหัสรายการ'];
+// one template row from named values, in TPL order
+const tplRow=o=>TPL.map(k=>o[k]??null);
 const TPL_EX='ตัวอย่าง ลบแถวนี้ได้';
 const TYPE_EN={th:'Thai Stock',fx:'US Stock',au:'Gold',etf:'ETF',fd:'Fund',bd:'Bond',gsb:'GSB',cs:'Cash'};
 const TYPE_ALIAS=[['th',/^(หุ้นไทย|thai ?stock|th ?stock|set|stock th|thai)$/i],['fx',/^(หุ้นต่างประเทศ|us ?stock|foreign ?stock|stock ?us|us|global ?stock)$/i],['au',/^(ทอง|ทองคำ|gold|xau)$/i],['etf',/^etf$/i],['fd',/^(กองทุน|กองทุนรวม|fund|mutual ?fund)$/i],['bd',/^(พันธบัตร|หุ้นกู้|พันธบัตร ?\/ ?หุ้นกู้|bond|debenture)$/i],['gsb',/^(ฉลาก|สลาก|ฉลากออมสิน|สลากออมสิน|gsb|lottery)$/i],['cs',/^(เงินสด|เงินฝาก|เงินสด ?\/ ?เงินฝาก|cash|deposit)$/i]];
@@ -1245,16 +1259,24 @@ async function buildTpl(data,fname){xmsg('กำลังสร้างแม�
   const col=(c,t,arr)=>{ls.getCell(c+'1').value=tr(t);arr.forEach((v,i)=>ls.getCell(c+(i+2)).value=v)};
   col('A','โบรกเกอร์',brks);col('B','ประเภท',TYPES.map(t=>TYPE_EN[t.k]));col('C','ชื่อย่อ',names);col('D','รายการ',['Buy','Sell','Fee','Dividend','Interest','Prize','Deposit','Withdraw','Balance','Exchange']);
   col('F','ประเภทที่ใช้ได้',TYPES.map(t=>TYPE_EN[t.k]+' = '+tr(t.n)));
-  ws.columns=[16,13,14,11,16,16,16,14,16,13,18,20,28,13,11,11,24,16].map((w,i)=>({header:tr(TPL[i]),width:w}));
+  ws.columns=[16,13,14,11,16,16,16,14,16,13,11,11,13,14,18,28,20,24,16].map((w,i)=>({header:tr(TPL[i]),width:w}));
   const hr=ws.getRow(1);hr.font={bold:true};hr.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFD8D8D4'}};hr.alignment={vertical:'middle',wrapText:true};hr.height=30;
-  const money='#,##0.00;[Red]#,##0.00',fm={B:'dd-mmm-yy',F:money,G:money,H:'#,##0.00##',I:'#,##0.00######;[Red]#,##0.00######',J:'#,##0.00',K:'#,##0.00##',L:'0.00',N:'#,##0.00',O:'#,##0.00',P:'#,##0.00'};
+  const money='#,##0.00;[Red]#,##0.00',fm={B:'dd-mmm-yy',F:money,G:money,H:'#,##0.00##',I:'#,##0.00######;[Red]#,##0.00######',J:'#,##0.00',K:'#,##0.00',L:'#,##0.00',M:'#,##0.00',N:'#,##0.00',O:'#,##0.00##',Q:'0.00'};
+  const nData=data?data.length:0;
   for(let r=2;r<=N+1;r++){for(const [c,f] of Object.entries(fm))ws.getCell(c+r).numFmt=f;
     const amt=`IF(F${r}<>"",F${r},G${r})`;
-    ws.getCell('H'+r).value={formula:`IF(OR(${amt}="",I${r}="",N(I${r})=0),"",ABS(${amt})/ABS(I${r}))`};
-    const fz=`IF(COUNT(N${r}:P${r})>0,ABS(N(N${r}))+ABS(N(O${r}))+ABS(N(P${r})),ABS(N(J${r})))`;ws.getCell('K'+r).value={formula:`IF(OR(${amt}="",I${r}="",N(I${r})=0,AND(D${r}<>"Buy",D${r}<>"Sell")),"",IF(D${r}="Sell",ABS(${amt})-${fz},ABS(${amt})+${fz})/ABS(I${r}))`};
-    for(const c of ['H','K'])ws.getCell(c+r).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3F3F0'}}}
+    const fz=`IF(COUNT(J${r}:L${r})>0,ABS(N(J${r}))+ABS(N(K${r}))+ABS(N(L${r})),ABS(N(M${r})))`;ws.getCell('O'+r).value={formula:`IF(OR(${amt}="",I${r}="",N(I${r})=0,AND(D${r}<>"Buy",D${r}<>"Sell")),"",IF(D${r}="Sell",ABS(${amt})-${fz},ABS(${amt})+${fz})/ABS(I${r}))`};
+    ws.getCell('O'+r).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3F3F0'}};
+    // Thai stocks: price + shares -> amount, commission, other fees and VAT (KTX rates, each part rounded to 2 dp); dividend: rate per share + shares -> amount and 10% tax
+    if(r-2<nData)continue;
+    const THC=`OR(C${r}="Thai Stock",C${r}="หุ้นไทย")`,TH=`AND(${THC},OR(D${r}="Buy",D${r}="Sell"))`,DV=`AND(${THC},D${r}="Dividend")`,g=`ABS(N(F${r}))`,p=k=>`ROUND(${g}*${k},2)`;
+    ws.getCell('F'+r).value={formula:`IF(OR(N(H${r})=0,N(I${r})=0),"",IF(${TH},IF(D${r}="Buy",-1,1)*ROUND(ABS(H${r})*ABS(I${r}),2),IF(${DV},ROUND(ABS(H${r})*ABS(I${r}),2),"")))`};
+    ws.getCell('J'+r).value={formula:`IF(AND(${TH},${g}>0),${p(0.0015)},"")`};
+    ws.getCell('L'+r).value={formula:`IF(AND(${TH},${g}>0),${p(0.00001)}+${p(0.00005)}+${p(0.00001)},"")`};
+    ws.getCell('K'+r).value={formula:`IF(AND(${TH},${g}>0),ROUND(${p(0.0015)}*0.07,2)+ROUND(${p(0.00001)}*0.07,2)+ROUND(${p(0.00005)}*0.07,2)+ROUND(${p(0.00001)}*0.07,2),"")`};
+    ws.getCell('N'+r).value={formula:`IF(AND(${DV},${g}>0),ROUND(${g}*0.1,2),"")`}}
   if(data)data.forEach((vals,i)=>{const row=ws.getRow(i+2);vals.forEach((v,j)=>{if(v!==null&&v!==undefined&&v!=='')row.getCell(j+1).value=v})});
-  else{const d0=new Date(),ex=ws.getRow(2);[brks[0]||'Dime',new Date(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())),'US Stock','Buy','AMD',null,-3231.98,null,30].forEach((v,i)=>{if(v!==null)ex.getCell(i+1).value=v});ex.getCell(13).value=tr(TPL_EX)}
+  else{const d0=new Date(),ex=ws.getRow(2);[brks[0]||'Dime',new Date(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())),'US Stock','Buy','AMD',null,-3231.98,null,30].forEach((v,i)=>{if(v!==null)ex.getCell(i+1).value=v});ex.getCell(16).value=tr(TPL_EX)}
   const rng=c=>c+'2:'+c+(N+1);
   ws.dataValidations.add(rng('A'),{type:'list',allowBlank:true,formulae:[LSN+'!$A$2:$A$300'],showErrorMessage:false,showInputMessage:true,promptTitle:tr('โบรกเกอร์'),prompt:tr('เลือกจากรายการ หรือพิมพ์ชื่อใหม่ได้')});
   ws.dataValidations.add(rng('C'),{type:'list',allowBlank:true,formulae:[LSN+'!$B$2:$B$'+(TYPES.length+1)],showErrorMessage:false,showInputMessage:true,promptTitle:tr('ประเภท'),prompt:tr('US Stock, Thai Stock, Gold, ETF, Fund, Bond, GSB, Cash (พิมพ์ภาษาไทยก็ได้)')});
@@ -1262,9 +1284,11 @@ async function buildTpl(data,fname){xmsg('กำลังสร้างแม�
   ws.dataValidations.add(rng('E'),{type:'list',allowBlank:false,formulae:[LSN+'!$C$2:$C$1000'],showErrorMessage:false,showInputMessage:true,promptTitle:tr('ชื่อย่อ'),prompt:tr('เลือกตัวที่มีอยู่ หรือพิมพ์ชื่อใหม่ได้')});
   ws.dataValidations.add(rng('B'),{type:'date',operator:'greaterThan',allowBlank:true,formulae:[new Date(Date.UTC(1990,0,1))],showErrorMessage:true,errorStyle:'information',errorTitle:tr('วันที่'),error:tr('ใส่วันที่ เช่น 23-Sep-25')});
   
-  ws.getCell('G1').note='กรอกช่อง THB หรือ USD ช่องใดช่องหนึ่ง ระบบใช้สกุลเงินตามช่องที่กรอก\nซื้อ/ค่าธรรมเนียมใส่ติดลบ (สีแดง) หรือบวกก็ได้ ระบบดูจากคอลัมน์รายการ';
-  ws.getCell('I1').note='ขายใส่ติดลบหรือบวกก็ได้ · ทองคำใส่เป็นออนซ์';ws.getCell('R1').note='รหัสของรายการในโปรแกรม: แถวที่มีรหัส ระบบจะแก้รายการเดิมตามค่าในไฟล์ · แถวใหม่ให้เว้นว่าง · อย่าคัดลอกรหัสไปแถวอื่น';ws.getCell('D1').note='Buy / Sell / Fee / Dividend / Interest / Prize / Deposit / Withdraw / Balance\nDeposit/Withdraw = ฝาก/ถอนเงินสดในโบรก · Balance = ตั้งยอดเงินสดตามจริง (ไม่ต้องใส่ชื่อย่อ)\nFee = ค่าธรรมเนียมแยกแถว ระบบผูกกับรายการซื้อขายของตัวเดียวกันในวันเดียวกัน';
-  ws.getCell('K1').note='คำนวณให้อัตโนมัติ: Buy = (จำนวนเงิน + ค่าธรรมเนียม) ÷ จำนวนหน่วย · Sell = (จำนวนเงิน − ค่าธรรมเนียม) ÷ จำนวนหน่วย';ws.getCell('N1').note='ไม่บังคับ: ถ้ากรอก คอมมิชชั่น / VAT / SEC Fee ระบบใช้ผลรวม 3 ช่องนี้เป็นค่าธรรมเนียม (แทนคอลัมน์ J)';
+  ws.getCell('G1').note='กรอกช่อง THB หรือ USD ช่องใดช่องหนึ่ง ระบบใช้สกุลเงินตามช่องที่กรอก\nซื้อ/ค่าธรรมเนียมใส่ติดลบ (สีแดง) หรือบวกก็ได้ ระบบดูจากคอลัมน์รายการ\nหุ้นไทย: ช่อง THB คำนวณจาก ราคา/หน่วย × จำนวนหน่วย ให้เอง (พิมพ์ทับได้)';
+  ws.getCell('H1').note='หุ้นไทย Buy/Sell: ใส่ราคาต่อหุ้น + จำนวนหุ้น ระบบคิดจำนวนเงิน คอมมิชชั่น 0.15% ค่าธรรมเนียมอื่น (Clearing 0.001% + Trading 0.005% + 0.001%) และ VAT 7% ให้ (อัตรา KTX · พิมพ์ทับได้ถ้าโบรกอื่นคิดต่างกัน)\nหุ้นไทย Dividend: ใส่อัตราปันผลต่อหุ้น + จำนวนหุ้น\nรายการอื่น: กรอกจำนวนเงิน หรือราคา/หน่วย อย่างใดอย่างหนึ่งก็ได้';
+  ws.getCell('I1').note='ขายใส่ติดลบหรือบวกก็ได้ · ทองคำใส่เป็นออนซ์';ws.getCell('S1').note='รหัสของรายการในโปรแกรม: แถวที่มีรหัส ระบบจะแก้รายการเดิมตามค่าในไฟล์ · แถวใหม่ให้เว้นว่าง · อย่าคัดลอกรหัสไปแถวอื่น';ws.getCell('D1').note='Buy / Sell / Fee / Dividend / Interest / Prize / Deposit / Withdraw / Balance\nDeposit/Withdraw = ฝาก/ถอนเงินสดในโบรก · Balance = ตั้งยอดเงินสดตามจริง (ไม่ต้องใส่ชื่อย่อ)\nFee = ค่าธรรมเนียมแยกแถว ระบบผูกกับรายการซื้อขายของตัวเดียวกันในวันเดียวกัน';
+  ws.getCell('O1').note='คำนวณให้อัตโนมัติ: Buy = (จำนวนเงิน + ค่าธรรมเนียม) ÷ จำนวนหน่วย · Sell = (จำนวนเงิน − ค่าธรรมเนียม) ÷ จำนวนหน่วย';ws.getCell('J1').note='ไม่บังคับ: ถ้ากรอก คอมมิชชั่น / VAT / SEC Fee ระบบใช้ผลรวม 3 ช่องนี้เป็นค่าธรรมเนียม (แทนคอลัมน์ ค่าธรรมเนียม)';
+  ws.getCell('N1').note='ภาษีหัก ณ ที่จ่ายของ Dividend / Interest · จำนวนเงินใส่ยอดก่อนหักภาษี ระบบบันทึกยอดสุทธิ = จำนวนเงิน − ภาษี\nหุ้นไทยคิด 10% ให้อัตโนมัติ แก้ได้ (เช่น หุ้น BOI) · เว้นว่าง = ไม่มีภาษี (จำนวนเงินคือยอดสุทธิ)';
   
   try{const buf=await wb.xlsx.writeBuffer();await dl.save({filename:fname,data:new Blob([buf])});xmsg('บันทึกไฟล์ '+fname+' แล้ว')}catch(e){xmsg(e&&e.code==='declined'?'ยกเลิกการบันทึกไฟล์':'บันทึกไฟล์ไม่สำเร็จ ('+(e&&(e.code||e.message)||'error')+')')}}
 $('xTpl').onclick=()=>buildTpl(null,'portfolio-import-template.xlsx');
@@ -1276,19 +1300,19 @@ function tplRows(){const r6=v=>Math.round(v*1e6)/1e6,dt=d=>{if(!d)return null;co
     for(const t of [...h.txns].sort((a,b)=>(a.d||'').localeCompare(b.d||''))){
       const usd=h.cur==='USD',money=v=>usd?[null,r6(v)]:[r6(v),null];
       let act,amt,units=null,fee=null,fc=null,fv=null,fs=null;
-      if(t.side==='inc'){act={div:'Dividend',int:'Interest',prize:'Prize'}[t.kind]||'Dividend';amt=+t.amt||0}
+      if(t.side==='inc'){act={div:'Dividend',int:'Interest',prize:'Prize'}[t.kind]||'Dividend';amt=(+t.amt||0)+(+t.tax||0)}
       else{act=t.side==='sell'?'Sell':'Buy';amt=(t.side==='sell'?1:-1)*(+t.qty||0)*(+t.price||0);units=+t.qty||0;fee=+t.fee||0;
         const parts=(+t.fc||0)+(+t.fv||0)+(+t.fs||0);if(parts&&Math.abs(parts-fee)<1e-6){fc=t.fc||null;fv=t.fv||null;fs=t.fs||null}}
-      rows.push([h.acc||'',dt(t.d),TYPE_EN[h.type]||h.type,act,h.name,...money(amt),null,units,fee,null,first&&h.rate!=null?h.rate:null,t.note||'',fc,fv,fs,t.nums||(h.type==='gsb'&&t.side!=='buy'?salakOf(h):''),t.id]);first=false}}
+      const [mT,mU]=money(amt);rows.push(tplRow({'โบรกเกอร์':h.acc||'','วันที่':dt(t.d),'ประเภท':TYPE_EN[h.type]||h.type,'รายการ':act,'ชื่อย่อ':h.name,'จำนวนเงิน THB':mT,'จำนวนเงิน USD':mU,'ราคา/หน่วย':t.side==='inc'?null:+t.price||null,'จำนวนหน่วย':units,'คอมมิชชั่น':fc,'VAT':fv,'SEC Fee':fs,'ค่าธรรมเนียม':fee,'ภาษีหัก ณ ที่จ่าย':t.side==='inc'&&t.tax?+t.tax:null,'หมายเหตุ':t.note||'','ดอกเบี้ย/ปันผล %ต่อปี':first&&h.rate!=null?h.rate:null,'เลขฉลาก':t.nums||(h.type==='gsb'&&t.side!=='buy'?salakOf(h):''),'รหัสรายการ':t.id}));first=false}}
   for(const c of [...(S.cash||[])].sort((a,b)=>(a.d||'').localeCompare(b.d||''))){const usd=c.cur==='USD';
-    if(c.kind==='xch'){const th=c.cur==='THB'?-(+c.amt||0):+c.amt2||0,us=c.cur==='USD'?-(+c.amt||0):+c.amt2||0;rows.push([c.acc===NOBRK?'':c.acc,dt(c.d),'','Exchange','',th,us,null,null,null,null,null,c.note||'',null,null,null,'',c.id]);continue}
-    rows.push([c.acc===NOBRK?'':c.acc,dt(c.d),'',{dep:'Deposit',wd:'Withdraw',set:'Balance'}[c.kind]||'Deposit','',usd?null:+c.amt||0,usd?+c.amt||0:null,null,null,null,null,null,c.note||'',null,null,null,'',c.id])}
+    if(c.kind==='xch'){const th=c.cur==='THB'?-(+c.amt||0):+c.amt2||0,us=c.cur==='USD'?-(+c.amt||0):+c.amt2||0;rows.push(tplRow({'โบรกเกอร์':c.acc===NOBRK?'':c.acc,'วันที่':dt(c.d),'รายการ':'Exchange','จำนวนเงิน THB':th,'จำนวนเงิน USD':us,'หมายเหตุ':c.note||'','รหัสรายการ':c.id}));continue}
+    rows.push(tplRow({'โบรกเกอร์':c.acc===NOBRK?'':c.acc,'วันที่':dt(c.d),'รายการ':{dep:'Deposit',wd:'Withdraw',set:'Balance'}[c.kind]||'Deposit','จำนวนเงิน THB':usd?null:+c.amt||0,'จำนวนเงิน USD':usd?+c.amt||0:null,'หมายเหตุ':c.note||'','รหัสรายการ':c.id}))}
   return rows}
 function isTplSheet(sh){const h=(XLSX.utils.sheet_to_json(sh,{header:1})[0]||[]).map(x=>str(x));return h.includes('จำนวนหน่วย')&&(h.some(x=>x.startsWith('จำนวนเงิน')))}
 const qtyAt=(h,d)=>calc({...h,txns:h.txns.filter(t=>!d||!t.d||t.d<=d)}).q;
 function importTpl(sh){const A=XLSX.utils.sheet_to_json(sh,{header:1,defval:'',raw:true});const hdr=(A[0]||[]).map(x=>str(x));const body=A.slice(1);
   const ix=(...ns)=>{for(const n of ns){const i=hdr.indexOf(n);if(i>=0)return i}return -1};
-  const C={brk:ix('โบรกเกอร์'),d:ix('วันที่'),type:ix('ประเภท'),act:ix('รายการ'),name:ix('ชื่อย่อ','ชื่อ'),thb:ix('จำนวนเงิน THB'),usd:ix('จำนวนเงิน USD'),amt:ix('จำนวนเงิน'),cur:ix('สกุลเงิน'),price:ix('ราคา/หน่วย'),units:ix('จำนวนหน่วย'),fee:ix('ค่าธรรมเนียม'),fc:ix('คอมมิชชั่น'),fv:ix('VAT'),fs:ix('SEC Fee'),rate:ix('ดอกเบี้ย/ปันผล %ต่อปี'),note:ix('หมายเหตุ'),id:ix('รหัส'),nums:ix('เลขฉลาก'),tid:ix('รหัสรายการ')};
+  const C={brk:ix('โบรกเกอร์'),d:ix('วันที่'),type:ix('ประเภท'),act:ix('รายการ'),name:ix('ชื่อย่อ','ชื่อ'),thb:ix('จำนวนเงิน THB'),usd:ix('จำนวนเงิน USD'),amt:ix('จำนวนเงิน'),cur:ix('สกุลเงิน'),price:ix('ราคา/หน่วย'),units:ix('จำนวนหน่วย'),fee:ix('ค่าธรรมเนียม'),fc:ix('คอมมิชชั่น'),fv:ix('VAT'),fs:ix('SEC Fee'),tax:ix('ภาษีหัก ณ ที่จ่าย'),rate:ix('ดอกเบี้ย/ปันผล %ต่อปี'),note:ix('หมายเหตุ'),id:ix('รหัส'),nums:ix('เลขฉลาก'),tid:ix('รหัสรายการ')};
   if(C.act<0){for(let c=0;c<hdr.length;c++){if(body.some(r=>actOf(r[c])&&str(r[c]).length>1)){C.act=c;break}}}
   const g=(r,k)=>C[k]>=0?r[C[k]]:'';
   const S2=JSON.parse(JSON.stringify(S));if(S2.sample){S2.items=[];S2.sample=false}
@@ -1297,7 +1321,7 @@ function importTpl(sh){const A=XLSX.utils.sheet_to_json(sh,{header:1,defval:'',r
   const IDX=new Map();for(const h of S2.items)for(const t of h.txns)IDX.set(t.id,{h,t});for(const c of S2.cash||[])IDX.set(c.id,{c});
   const usedIds=new Set();
   const nearly=(a,b)=>Math.abs((+a||0)-(+b||0))<=1e-6*Math.max(1,Math.abs(+a||0));
-  const sameTx=(a,b)=>a.side===b.side&&(a.d||'')===(b.d||'')&&(a.side==='inc'?a.kind===b.kind&&nearly(a.amt,b.amt):nearly(a.qty,b.qty)&&nearly(a.price,b.price)&&nearly(a.fee,b.fee))&&(a.note||'')===(b.note||'')&&(a.nums||'')===(b.nums||'');
+  const sameTx=(a,b)=>a.side===b.side&&(a.d||'')===(b.d||'')&&(a.side==='inc'?a.kind===b.kind&&nearly(a.amt,b.amt)&&nearly(a.tax,b.tax):nearly(a.qty,b.qty)&&nearly(a.price,b.price)&&nearly(a.fee,b.fee))&&(a.note||'')===(b.note||'')&&(a.nums||'')===(b.nums||'');
   const sameCash=(a,b)=>a.kind===b.kind&&(a.acc||'')===(b.acc||'')&&a.cur===b.cur&&(a.d||'')===(b.d||'')&&nearly(a.amt,b.amt)&&nearly(a.amt2,b.amt2)&&(a.note||'')===(b.note||'');
   // put one entry from the file in place: update by ID, ask when it looks like an existing one, otherwise add
   function place(kind,h,nt,line,tid){
@@ -1358,8 +1382,9 @@ function importTpl(sh){const A=XLSX.utils.sheet_to_json(sh,{header:1,defval:'',r
     const cur2=cur||(h?h.cur:((type==='fx'||type==='au')?'USD':'THB'));
     if(!h){const sib=S2.items.find(x=>pkey(x)===pkey({type,name,cur:cur2}));h={id:uid(),type,name,cur:cur2,acc,price:sib?+sib.price:0,pxAt:sib?sib.pxAt:undefined,txns:[]};S2.items.push(h);neu++;h._new=true}
     if(str(g(r,'rate'))!=='')h.rate=num(g(r,'rate'));
-    if(INC[act]){const amt=Math.abs(amtRaw??0);if(!amt){errs.push('แถว '+line+' ('+name+'): ไม่มีจำนวนเงิน');continue}
-      place('tx',h,{id:uid(),d,side:'inc',kind:act,amt,note:note||undefined,nums:h&&h.type==='gsb'&&str(g(r,'nums'))?str(g(r,'nums')):undefined},line,str(g(r,'tid')));continue}
+    if(INC[act]){const amt=Math.abs(amtRaw||units*px||0);if(!amt){errs.push('แถว '+line+' ('+name+'): ไม่มีจำนวนเงิน');continue}
+      const tax=Math.abs(num(g(r,'tax')))||0;if(tax>=amt){errs.push('แถว '+line+' ('+name+'): ภาษีหัก ณ ที่จ่ายต้องน้อยกว่าจำนวนเงิน');continue}
+      place('tx',h,{id:uid(),d,side:'inc',kind:act,amt:amt-tax,tax:tax||undefined,note:note||undefined,nums:h&&h.type==='gsb'&&str(g(r,'nums'))?str(g(r,'nums')):undefined},line,str(g(r,'tid')));continue}
     const qq=Math.abs(units);if(!qq){errs.push('แถว '+line+' ('+name+'): ไม่มีจำนวนหน่วย');continue}
     const pp=amtRaw!==null&&amtRaw!==0?Math.abs(amtRaw)/qq:Math.abs(px);if(!pp){errs.push('แถว '+line+' ('+name+'): ไม่มีจำนวนเงินหรือราคา');continue}
     const fp={fc:Math.abs(num(g(r,'fc')))||undefined,fv:Math.abs(num(g(r,'fv')))||undefined,fs:Math.abs(num(g(r,'fs')))||undefined};const fee=fp.fc||fp.fv||fp.fs?Math.round(((fp.fc||0)+(fp.fv||0)+(fp.fs||0))*1e6)/1e6:Math.abs(num(g(r,'fee')));const side=act==='sell'?'sell':'buy';
@@ -1623,6 +1648,6 @@ function syncSym(){const t=$('iType').value,d=symDefault(t,$('iName').value,$('i
 
 }
 </script>
-<div class="foot" id="verTxt">PortDee v1.10.0</div>
+<div class="foot" id="verTxt">PortDee v1.11.0</div>
 </body>
 </html>
